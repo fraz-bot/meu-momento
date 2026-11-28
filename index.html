@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795871178";</script>
+<script>window.MM_VER="1795875411";</script>
 <script src="supabase.js"></script>
 <script>window.SB_URL="https://tobdkptlewiwemafphyf.supabase.co";window.SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvYmRrcHRsZXdpd2VtYWZwaHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDc1NTYsImV4cCI6MjEwOTcyMzU1Nn0.du1wM-BLPDdWwL1jofBVwTh7lJbzHz2nEXdf1Gl1BJo";window.sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});</script>
 </head><body>
@@ -1580,7 +1580,7 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .pwbest{position:absolute;top:-16px;left:50%;transform:translateX(-50%);display:inline-flex;gap:8px;align-items:center;padding:7px 22px;border-radius:99px;background:linear-gradient(180deg,#A06A4E,#6E3F2B);color:#FBE9DC;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 14px rgba(110,60,40,.3),0 0 0 1px rgba(255,220,195,.35) inset}
 .pwcard .pwn{color:#5A2E1C;margin-top:2px}.pwcard .pwn b{font-size:clamp(46px,13.5vw,58px)}.pwcard .pwc{font-size:15px}
 .pwdia{display:inline-flex;gap:8px;align-items:center;margin-top:6px;background:rgba(240,206,186,.55);border-radius:99px;padding:6px 18px;font-size:15px;color:#4A2A1E}
-@media(max-height:720px){.pwh2{font-size:27px}.pws{font-size:13.5px}.pwbn>div{font-size:11px;padding:0 6px}.pwbn svg{width:20px;height:20px}.pwcard{padding:18px 12px 10px}.pwcard .pwn b{font-size:42px}.pwz .pwb2{padding-top:12px}.pwdia{font-size:13.5px;padding:4px 14px}}
+/*pwcompacto*/@media(max-height:720px){.pwh2{font-size:27px}.pws{font-size:13.5px}.pwbn>div{font-size:11px;padding:0 6px}.pwbn svg{width:20px;height:20px}.pwcard{padding:18px 12px 10px}.pwcard .pwn b{font-size:42px}.pwz .pwb2{padding-top:12px}.pwdia{font-size:13.5px;padding:4px 14px}}
 /* telas do celular do paywall: as partes mais surpreendentes do app */
 .ip-sl.x1,.ip-sl.x3,.ip-sl.x4,.ip-sl.x5{background:linear-gradient(180deg,#F7E7DC,#FDF8F3 50%);color:#2C1A12}
 .x1 .xf{position:relative;height:215px;border-radius:20px;overflow:hidden;background:url(rosto-base.webp) center 28%/cover;box-shadow:0 6px 14px rgba(90,46,20,.15)}
@@ -1619,6 +1619,16 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 @keyframes xscan{0%{transform:translateY(-34px)}100%{transform:translateY(240px)}}
 @keyframes xpul{0%,100%{transform:scale(.8);opacity:.75}50%{transform:scale(1.15);opacity:1}}
 @media(prefers-reduced-motion:reduce){.xsc,.x1 .xf i{animation:none}.xsc{display:none}}
+/* paywall mais compacto para o celular crescer (28/11): o espaço que sobra vai para o celular */
+.pwz{gap:6px}.pwz .pws{font-size:14.5px;margin:0 16px}
+.pwz .pwbn{margin-top:2px}
+.pwz .pwb2{padding-top:12px;gap:4px}
+.pwcard{padding:18px 12px 10px}.pwcard .pwn b{font-size:clamp(40px,11.5vw,52px)}.pwcard .pwc{font-size:14px;margin:0}
+.pwdia{margin-top:4px;padding:4px 14px;font-size:14px}
+.pwz .pwk{padding:14px 0;margin-top:2px}
+.pwz .pwr{font-size:11.5px}
+@media(max-height:760px){.pwz{gap:4px}.pwh2{font-size:28px}.pwz .pws{font-size:13.5px}.pwbn>div{font-size:11px;padding:0 6px}.pwbn svg{width:20px;height:20px}.pwcard{padding:16px 10px 8px}.pwcard .pwn b{font-size:40px}.pwcard .pwc{font-size:13px}.pwdia{font-size:12.5px;padding:3px 12px;margin-top:3px}.pwz .pwb2{padding-top:10px}.pwz .pwk{padding:12px 0;font-size:16px}.pwbest{font-size:12px;padding:6px 18px;top:-14px}}
+@media(max-height:620px){.pwbn{display:none}.pwz .pws{display:none}}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -5487,7 +5497,7 @@ function viewOnboarding(){PFI=0;
     return `<div class="pwz"><button class="pwx2" data-act="ob-fechar" aria-label="Fechar">${ic('x',22)}</button><div class="brand" style="justify-content:center;align-items:center"><img src="pellie-logo.png" alt="Pellie" style="height:34px;width:auto"><span class="pwp">PRO</span></div>
     ${S.semGratis&&!S.result?`<h1 class="pwh"><span>Sua análise gratuita</span><b>já foi usada.</b></h1>
     <p class="pws">${S.nome?esc(S.nome)+', continue':'Continue'} com o Pellie Pro: análise da sua pele, rotina feita para você e scanner de produtos.</p>`:`<h1 class="pwh pwh2">Sua rotina perfeita<br>está pronta.</h1>
-    <p class="pws">Tudo o que você precisa para cuidar da sua pele, em um só lugar.</p>`}
+    <p class="pws">Tudo para cuidar da sua pele, em um só lugar.</p>`}
     <div class="p3" aria-hidden="true">
       ${(()=>{const SB=`<div class="ipb"><b>9:41</b><span><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="#2C1A12"/><rect x="4.3" y="4" width="3" height="6" rx="1" fill="#2C1A12"/><rect x="8.6" y="2" width="3" height="8" rx="1" fill="#2C1A12"/><rect x="13" y="0" width="3" height="10" rx="1" fill="#2C1A12"/></svg><svg width="22" height="10" viewBox="0 0 22 10"><rect x=".5" y=".5" width="18" height="9" rx="3" fill="none" stroke="#2C1A12" opacity=".5"/><rect x="2" y="2" width="15" height="6" rx="2" fill="#2C1A12"/><rect x="20" y="3.5" width="1.6" height="3" rx=".8" fill="#2C1A12" opacity=".5"/></svg></span></div>`,TAB=`<div class="ip-tab"><span>${ic('home',20)}</span><span>${ic('face',20)}</span><span>${ic('tag',20)}</span><span>${ic('users',20)}</span></div><div class="ip-hb"></div>`,
         A=`<div class="ip-sl a"><small>Rotina da manhã</small><div class="ip-btn">${ic('check',40)}<b>Começar</b></div>${[['Limpeza','limpador'],['Tratamento','niacina'],['Hidratação','hidr'],['Proteção','fps']].map(([a,k],i)=>`<div class="ip-st"><em>${i+1}</em><span>${dimg(k,22)}</span><div><b>${a}</b><i></i></div>${ic('check',13)}</div>`).join('')}</div>`,B=`<div class="ip-sl b"><div class="ip-h">Minha estante<u>Editar</u></div>${sh.map(r=>`<div class="ip-r">${r.map(k=>`<span>${dimg(k,30)}</span>`).join('')}</div>`).join('')}<div class="ip-g">Recomendados pra você</div></div>`,C=`<div class="ip-sl c"><div class="ip-h">Olá${S.nome?', '+esc(S.nome):''}<u>Hoje</u></div><div class="ip-w">${['D','S','T','Q','Q','S','S'].map((d,i)=>`<span class="${i<3?'on':''}">${d}</span>`).join('')}</div><div class="ip-k">${ic('flame',26)}<b>1 dia</b><small>de rotina em dia</small></div><div class="ip-c"><b>Rotina da manhã</b>4 passos para hoje</div><div class="ip-c"><b>Rotina da noite</b>3 passos para hoje</div></div>`,Dd=`<div class="ip-sl d"><div class="ip-h">Sua análise<u>Pele</u></div><span class="ip-ex">Exemplo</span>${[['Oleosidade','72%'],['Poros','58%'],['Hidratação','40%'],['Linhas finas','25%']].map(([t,v])=>`<div class="ip-bar"><span>${t}</span><div><i style="--v:${v}"></i></div></div>`).join('')}<div class="ip-c" style="margin-top:4px"><b>Maior desafio</b>Veja o que sua pele mais precisa</div></div>`,E=`<div class="ip-sl e"><div class="ip-h">Scanner<u>Produtos</u></div><span class="ip-ex">Exemplo</span><div class="ip-sc">${pimg('hidr',64)}</div><div class="ip-ok">${ic('check',16)}Combina com a sua pele</div><div class="ip-c">Veja a compatibilidade antes de comprar.</div></div>`,
@@ -6705,6 +6715,14 @@ window.pellieReceberFoto=(foto,tipo)=>{const f=entFoto(foto,tipo);if(!f){toast('
 }catch(e){}})();
 {const r5=render;render=function(){const x=r5.apply(this,arguments);if(ENT.pend&&entPronta())setTimeout(entAplicar,0);return x}}
 
+/* rede de segurança (28/11): se algo travar ou der erro, a tela nunca fica em branco */
+function telaErro(msg){try{const v=document.getElementById('view');if(!v)return;if(v.innerHTML.trim().length>40&&!/telaerr/.test(v.innerHTML))return;
+  v.innerHTML=`<div class="ob telaerr" style="min-height:70vh;display:grid;place-items:center;text-align:center"><div style="max-width:320px"><img src="pellie-logo.png" alt="Pellie" style="height:46px;width:auto"><h2 style="margin:14px 0 6px">Algo deu errado</h2><p class="small muted" style="margin:0 0 14px">Toque em recarregar. Se continuar, mande um print desta tela.</p><button class="btn" onclick="location.replace(location.pathname)">Recarregar</button><p class="small muted" style="margin-top:14px;font-size:11px;word-break:break-word">${esc(String(msg||'').slice(0,300))}</p></div></div>`}catch(e){}}
+window.addEventListener('error',e=>{telaErro((e&&e.message||'erro')+(e&&e.lineno?' (linha '+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;telaErro('promessa: '+(r&&(r.message||r.code)||r))});
+{const rg=render;render=function(){try{return rg.apply(this,arguments)}catch(e){console.error(e);telaErro((e&&e.message||e)+' '+((e&&e.stack||'').split('\n')[1]||''));}}}
+/* se a volta do login travar, depois de 10 s o app segue sozinho (mostra o login ou o app) */
+setTimeout(()=>{try{if(!AUTH.ready){AUTH.ready=true;render()}else if(!document.getElementById('view').innerHTML.trim())render()}catch(e){telaErro(e&&e.message)}},10000);
 authInit();
 /* atualização automática: se há versão nova publicada, abre ela (sem usar cache) */
 (function(){try{
