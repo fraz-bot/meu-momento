@@ -560,12 +560,18 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795876153";</script>
+<script>window.MM_VER="1795880725";</script>
+<script>/* diagnóstico temporário do login (28/11): cada etapa vira um pedido vazio ao Supabase, que aparece nos registros; sem dados pessoais */
+window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
+window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
+(function(){var h=location.hash||'',q=location.search||'';window.DIAG_LOGIN=/access_token|code=|error=/.test(h+q);diag('boot','pwa='+(navigator.standalone?1:0)+' token='+(window.DIAG_LOGIN?1:0)+' ua='+(/Safari\//.test(navigator.userAgent)?'safari':'outro'));
+  if(window.DIAG_LOGIN){var n=0,iv=setInterval(function(){n++;diag('vivo'+n,(typeof AUTH!=='undefined'?('ready='+(AUTH.ready?1:0)+' user='+(AUTH.user?1:0)):'sem AUTH')+' view='+((document.getElementById('view')||{}).innerHTML||'').length);if(n>=10)clearInterval(iv)},3000)}})();
+</script>
 <script src="supabase.js"></script>
 <script>window.SB_URL="https://tobdkptlewiwemafphyf.supabase.co";window.SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvYmRrcHRsZXdpd2VtYWZwaHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDc1NTYsImV4cCI6MjEwOTcyMzU1Nn0.du1wM-BLPDdWwL1jofBVwTh7lJbzHz2nEXdf1Gl1BJo";/* cadeado do login dentro da própria página (28/11): o padrão usa navigator.locks, que no Safari do iPhone pode ficar preso
    por uma página congelada (ex.: a que saiu para o Google) e travar o app inteiro na volta do login */
 window.SB_LOCKS={};window.sbLock=(name,acquireTimeout,fn)=>{const prev=SB_LOCKS[name]||Promise.resolve();const run=prev.catch(()=>{}).then(()=>fn());SB_LOCKS[name]=run.catch(()=>{});return run};
-window.sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:sbLock}});</script>
+window.sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:sbLock}});diag('sb-criado');</script>
 </head><body>
 
 
@@ -2669,24 +2675,24 @@ function authView(){
 async function loginApple(){AUTH.err=null;try{const u=sb.supabaseUrl,k=sb.supabaseKey,j=await fetch(u+'/auth/v1/settings',{headers:{apikey:k}}).then(r=>r.json());
   if(!(j&&j.external&&j.external.apple)){AUTH.err='O login com a Apple ainda não está ativado neste app. Use o Google por enquanto.';render();return}
   const {error}=await sb.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login da Apple. Tente de novo.';render()}}
-async function loginGoogle(){AUTH.err=null;try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login do Google. Tente de novo.';render()}}
+async function loginGoogle(){diag('vai-google','pwa='+(navigator.standalone?1:0));AUTH.err=null;try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login do Google. Tente de novo.';render()}}
 function zeraLocal(){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY);localStorage.removeItem('mm_uid')}catch(e){}}
 async function sairConta(){if(AUTH.user&&S.plus&&!S.cloud&&!confirm('Seus dados não estão guardados na nuvem e serão apagados deste aparelho ao sair. Sair mesmo assim?'))return;if(AUTH.user&&S.plus&&S.cloud&&CL.ok){try{await cloudNow()}catch(e){}}try{await sb.auth.signOut()}catch(e){}_setting=null;AUTH.user=null;AUTH.perfil=null;AUTH.want=false;CL.ok=false;zeraLocal();AUTH.ready=true;render();window.scrollTo(0,0)}
 function aplicaPerfil(){const p=AUTH.perfil;S.plus=!!p&&p.plano==='plus'&&(!p.plus_ate||new Date(p.plus_ate)>new Date());setTimeout(()=>usoAtualiza(),0)}
 async function carregaPerfil(){try{const {data}=await sb.from('profiles').select('nome,plano,plus_ate,consentimento_versao').eq('id',AUTH.user.id).maybeSingle();AUTH.perfil=data||null}catch(e){}aplicaPerfil()}
 let _setting=null;
 async function entrou(u){
-  if(_setting===u.id)return;_setting=u.id;
+  diag('entrou',_setting===u.id?'repetido':'novo');if(_setting===u.id)return;_setting=u.id;
   try{
     const prev=localStorage.getItem('mm_uid');
     if(prev&&prev!==u.id&&!S.ob.fresh){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY)}catch(e){}}
     try{localStorage.setItem('mm_uid',u.id)}catch(e){}
     AUTH.user=u;CL.ok=true;CL.uid=u.id;S.cloud=true;S.guest=false;
-    await cloudBoot();await carregaPerfil();
+    await cloudBoot();diag('cloudBoot-ok');await carregaPerfil();diag('perfil-ok','plus='+(S.plus?1:0));
     if(precisaConsent()&&S.ob&&S.ob.cons===VERSAO_PRIV){try{const {data}=await sb.from('profiles').update({consentimento_versao:VERSAO_PRIV,consentimento_em:new Date().toISOString()}).eq('id',u.id).select('*');if(data&&data.length){AUTH.perfil=data[0];aplicaPerfil()}}catch(e){}}
     if(!S.nome&&!S.ob.done){const n=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';S.nome=String(n).trim().split(/\s+/)[0]||''}
   }catch(e){}
-  AUTH.ready=true;render();
+  AUTH.ready=true;render();diag('entrou-fim','view='+document.getElementById('view').innerHTML.length+' tab='+S.tab+' ob='+(S.ob&&S.ob.done?1:0));
 }
 let _lastPf=0;
 async function atualizaPlano(){
@@ -2695,16 +2701,16 @@ async function atualizaPlano(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizaPlano()});
 window.addEventListener('focus',atualizaPlano);
-async function authInit(){
+async function authInit(){diag('authInit');
   if(S.guest){zeraLocal()}
   try{
-    sb.auth.onAuthStateChange((ev,ses)=>{
+    sb.auth.onAuthStateChange((ev,ses)=>{diag('ev:'+ev,ses&&ses.user?'com usuario':'sem usuario');
       if(ev==='SIGNED_OUT'){_setting=null;AUTH.user=null;CL.ok=false;AUTH.ready=true;render()}
       else if(ses&&ses.user&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED')){if(!AUTH.user||AUTH.user.id!==ses.user.id)setTimeout(()=>entrou(ses.user),0)}
     });
-    const {data}=await sb.auth.getSession();
+    const {data}=await sb.auth.getSession();diag('getSession',data&&data.session?'sessao':'sem sessao');
     if(data&&data.session)entrou(data.session.user);else{AUTH.ready=true;render()}
-  }catch(e){AUTH.ready=true;render()}
+  }catch(e){diag('getSession-erro',e&&e.message);AUTH.ready=true;render()}
 }
 /* análise: o servidor chama a IA (a chave nunca fica no app) */
 function reduzFoto(f){return new Promise((ok,no)=>{
@@ -6719,13 +6725,13 @@ window.pellieReceberFoto=(foto,tipo)=>{const f=entFoto(foto,tipo);if(!f){toast('
 {const r5=render;render=function(){const x=r5.apply(this,arguments);if(ENT.pend&&entPronta())setTimeout(entAplicar,0);return x}}
 
 /* rede de segurança (28/11): se algo travar ou der erro, a tela nunca fica em branco */
-function telaErro(msg){try{const v=document.getElementById('view');if(!v)return;if(v.innerHTML.trim().length>40&&!/telaerr/.test(v.innerHTML))return;
+function telaErro(msg){try{diag('erro',msg);const v=document.getElementById('view');if(!v)return;if(v.innerHTML.trim().length>40&&!/telaerr/.test(v.innerHTML))return;
   v.innerHTML=`<div class="ob telaerr" style="min-height:70vh;display:grid;place-items:center;text-align:center"><div style="max-width:320px"><img src="pellie-logo.png" alt="Pellie" style="height:46px;width:auto"><h2 style="margin:14px 0 6px">Algo deu errado</h2><p class="small muted" style="margin:0 0 14px">Toque em recarregar. Se continuar, mande um print desta tela.</p><button class="btn" onclick="location.replace(location.pathname)">Recarregar</button><p class="small muted" style="margin-top:14px;font-size:11px;word-break:break-word">${esc(String(msg||'').slice(0,300))}</p></div></div>`}catch(e){}}
 window.addEventListener('error',e=>{telaErro((e&&e.message||'erro')+(e&&e.lineno?' (linha '+e.lineno+')':''))});
 window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;telaErro('promessa: '+(r&&(r.message||r.code)||r))});
 {const rg=render;render=function(){try{return rg.apply(this,arguments)}catch(e){console.error(e);telaErro((e&&e.message||e)+' '+((e&&e.stack||'').split('\n')[1]||''));}}}
 /* se a volta do login travar, depois de 10 s o app segue sozinho (mostra o login ou o app) */
-setTimeout(()=>{try{if(!AUTH.ready){AUTH.ready=true;render()}else if(!document.getElementById('view').innerHTML.trim())render()}catch(e){telaErro(e&&e.message)}},10000);
+setTimeout(()=>{try{diag('trava10s','ready='+(AUTH.ready?1:0));if(!AUTH.ready){AUTH.ready=true;render()}else if(!document.getElementById('view').innerHTML.trim())render()}catch(e){telaErro(e&&e.message)}},10000);
 authInit();
 /* atualização automática: se há versão nova publicada, abre ela (sem usar cache) */
 (function(){try{
