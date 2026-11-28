@@ -560,10 +560,18 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795880725";</script>
+<script>window.MM_VER="1795881168";</script>
 <script>/* diagnóstico temporário do login (28/11): cada etapa vira um pedido vazio ao Supabase, que aparece nos registros; sem dados pessoais */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
+window.addEventListener('error',function(e){try{diag('erro-js',(e&&e.message||'?')+' @'+(e&&e.lineno||'?')+':'+(e&&e.colno||'?'));socorro()}catch(_){}});
+window.addEventListener('unhandledrejection',function(e){try{var r=e&&e.reason;diag('erro-promessa',r&&(r.message||r.code)||String(r))}catch(_){}});
+/* tela de socorro: aparece se o app não desenhar nada em 6 s (funciona mesmo que o resto do código quebre ao carregar) */
+window.socorro=function(){try{var v=document.getElementById('view');if(v&&v.innerHTML.trim().length>40)return;if(document.getElementById('socorro'))return;
+  var d=document.createElement('div');d.id='socorro';d.setAttribute('style','position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#FBF6EE;font-family:system-ui,sans-serif;text-align:center;padding:24px');
+  d.innerHTML='<div style="max-width:320px"><img src="pellie-logo.png" alt="Pellie" style="height:46px"><h2 style="margin:14px 0 6px;color:#2C1A12">O app não abriu</h2><p style="margin:0 0 16px;color:#7A6657;font-size:15px">Toque em recarregar. Se continuar, use “Começar de novo”.</p><button onclick="location.replace(location.pathname)" style="width:100%;padding:14px;border:0;border-radius:14px;background:#4A2A1E;color:#fff;font-size:16px;font-weight:600">Recarregar</button><button onclick="try{diag(\'comecar-de-novo\');localStorage.clear();sessionStorage.clear()}catch(e){}setTimeout(function(){location.replace(location.pathname)},300)" style="width:100%;margin-top:10px;padding:14px;border:1.5px solid #4A2A1E;border-radius:14px;background:transparent;color:#4A2A1E;font-size:16px;font-weight:600">Começar de novo</button></div>';
+  (document.body||document.documentElement).appendChild(d);diag('socorro')}catch(e){}};
+setTimeout(function(){window.socorro()},6000);
 (function(){var h=location.hash||'',q=location.search||'';window.DIAG_LOGIN=/access_token|code=|error=/.test(h+q);diag('boot','pwa='+(navigator.standalone?1:0)+' token='+(window.DIAG_LOGIN?1:0)+' ua='+(/Safari\//.test(navigator.userAgent)?'safari':'outro'));
   if(window.DIAG_LOGIN){var n=0,iv=setInterval(function(){n++;diag('vivo'+n,(typeof AUTH!=='undefined'?('ready='+(AUTH.ready?1:0)+' user='+(AUTH.user?1:0)):'sem AUTH')+' view='+((document.getElementById('view')||{}).innerHTML||'').length);if(n>=10)clearInterval(iv)},3000)}})();
 </script>
