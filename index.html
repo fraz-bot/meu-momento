@@ -560,8 +560,8 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795881168";</script>
-<script>/* diagnóstico temporário do login (28/11): cada etapa vira um pedido vazio ao Supabase, que aparece nos registros; sem dados pessoais */
+<script>window.MM_VER="1795882544";</script>
+<script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
 window.addEventListener('error',function(e){try{diag('erro-js',(e&&e.message||'?')+' @'+(e&&e.lineno||'?')+':'+(e&&e.colno||'?'));socorro()}catch(_){}});
@@ -572,14 +572,12 @@ window.socorro=function(){try{var v=document.getElementById('view');if(v&&v.inne
   d.innerHTML='<div style="max-width:320px"><img src="pellie-logo.png" alt="Pellie" style="height:46px"><h2 style="margin:14px 0 6px;color:#2C1A12">O app não abriu</h2><p style="margin:0 0 16px;color:#7A6657;font-size:15px">Toque em recarregar. Se continuar, use “Começar de novo”.</p><button onclick="location.replace(location.pathname)" style="width:100%;padding:14px;border:0;border-radius:14px;background:#4A2A1E;color:#fff;font-size:16px;font-weight:600">Recarregar</button><button onclick="try{diag(\'comecar-de-novo\');localStorage.clear();sessionStorage.clear()}catch(e){}setTimeout(function(){location.replace(location.pathname)},300)" style="width:100%;margin-top:10px;padding:14px;border:1.5px solid #4A2A1E;border-radius:14px;background:transparent;color:#4A2A1E;font-size:16px;font-weight:600">Começar de novo</button></div>';
   (document.body||document.documentElement).appendChild(d);diag('socorro')}catch(e){}};
 setTimeout(function(){window.socorro()},6000);
-(function(){var h=location.hash||'',q=location.search||'';window.DIAG_LOGIN=/access_token|code=|error=/.test(h+q);diag('boot','pwa='+(navigator.standalone?1:0)+' token='+(window.DIAG_LOGIN?1:0)+' ua='+(/Safari\//.test(navigator.userAgent)?'safari':'outro'));
-  if(window.DIAG_LOGIN){var n=0,iv=setInterval(function(){n++;diag('vivo'+n,(typeof AUTH!=='undefined'?('ready='+(AUTH.ready?1:0)+' user='+(AUTH.user?1:0)):'sem AUTH')+' view='+((document.getElementById('view')||{}).innerHTML||'').length);if(n>=10)clearInterval(iv)},3000)}})();
 </script>
 <script src="supabase.js"></script>
 <script>window.SB_URL="https://tobdkptlewiwemafphyf.supabase.co";window.SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvYmRrcHRsZXdpd2VtYWZwaHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxNDc1NTYsImV4cCI6MjEwOTcyMzU1Nn0.du1wM-BLPDdWwL1jofBVwTh7lJbzHz2nEXdf1Gl1BJo";/* cadeado do login dentro da própria página (28/11): o padrão usa navigator.locks, que no Safari do iPhone pode ficar preso
    por uma página congelada (ex.: a que saiu para o Google) e travar o app inteiro na volta do login */
 window.SB_LOCKS={};window.sbLock=(name,acquireTimeout,fn)=>{const prev=SB_LOCKS[name]||Promise.resolve();const run=prev.catch(()=>{}).then(()=>fn());SB_LOCKS[name]=run.catch(()=>{});return run};
-window.sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:sbLock}});diag('sb-criado');</script>
+window.sb=supabase.createClient(SB_URL,SB_ANON,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:sbLock}});</script>
 </head><body>
 
 
@@ -1646,6 +1644,7 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .pwz .pwr{font-size:11.5px}
 @media(max-height:760px){.pwz{gap:4px}.pwh2{font-size:28px}.pwz .pws{font-size:13.5px}.pwbn>div{font-size:11px;padding:0 6px}.pwbn svg{width:20px;height:20px}.pwcard{padding:16px 10px 8px}.pwcard .pwn b{font-size:40px}.pwcard .pwc{font-size:13px}.pwdia{font-size:12.5px;padding:3px 12px;margin-top:3px}.pwz .pwb2{padding-top:10px}.pwz .pwk{padding:12px 0;font-size:16px}.pwbest{font-size:12px;padding:6px 18px;top:-14px}}
 @media(max-height:620px){.pwbn{display:none}.pwz .pws{display:none}}
+.ip-sl.xi{padding:26px 0 0;background:#FBF6EE;display:block}.ip-sl.xi img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -2683,24 +2682,24 @@ function authView(){
 async function loginApple(){AUTH.err=null;try{const u=sb.supabaseUrl,k=sb.supabaseKey,j=await fetch(u+'/auth/v1/settings',{headers:{apikey:k}}).then(r=>r.json());
   if(!(j&&j.external&&j.external.apple)){AUTH.err='O login com a Apple ainda não está ativado neste app. Use o Google por enquanto.';render();return}
   const {error}=await sb.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login da Apple. Tente de novo.';render()}}
-async function loginGoogle(){diag('vai-google','pwa='+(navigator.standalone?1:0));AUTH.err=null;try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login do Google. Tente de novo.';render()}}
+async function loginGoogle(){AUTH.err=null;try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err='Não consegui abrir o login do Google. Tente de novo.';render()}}
 function zeraLocal(){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY);localStorage.removeItem('mm_uid')}catch(e){}}
 async function sairConta(){if(AUTH.user&&S.plus&&!S.cloud&&!confirm('Seus dados não estão guardados na nuvem e serão apagados deste aparelho ao sair. Sair mesmo assim?'))return;if(AUTH.user&&S.plus&&S.cloud&&CL.ok){try{await cloudNow()}catch(e){}}try{await sb.auth.signOut()}catch(e){}_setting=null;AUTH.user=null;AUTH.perfil=null;AUTH.want=false;CL.ok=false;zeraLocal();AUTH.ready=true;render();window.scrollTo(0,0)}
 function aplicaPerfil(){const p=AUTH.perfil;S.plus=!!p&&p.plano==='plus'&&(!p.plus_ate||new Date(p.plus_ate)>new Date());setTimeout(()=>usoAtualiza(),0)}
 async function carregaPerfil(){try{const {data}=await sb.from('profiles').select('nome,plano,plus_ate,consentimento_versao').eq('id',AUTH.user.id).maybeSingle();AUTH.perfil=data||null}catch(e){}aplicaPerfil()}
 let _setting=null;
 async function entrou(u){
-  diag('entrou',_setting===u.id?'repetido':'novo');if(_setting===u.id)return;_setting=u.id;
+  if(_setting===u.id)return;_setting=u.id;
   try{
     const prev=localStorage.getItem('mm_uid');
     if(prev&&prev!==u.id&&!S.ob.fresh){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY)}catch(e){}}
     try{localStorage.setItem('mm_uid',u.id)}catch(e){}
     AUTH.user=u;CL.ok=true;CL.uid=u.id;S.cloud=true;S.guest=false;
-    await cloudBoot();diag('cloudBoot-ok');await carregaPerfil();diag('perfil-ok','plus='+(S.plus?1:0));
+    await cloudBoot();await carregaPerfil();
     if(precisaConsent()&&S.ob&&S.ob.cons===VERSAO_PRIV){try{const {data}=await sb.from('profiles').update({consentimento_versao:VERSAO_PRIV,consentimento_em:new Date().toISOString()}).eq('id',u.id).select('*');if(data&&data.length){AUTH.perfil=data[0];aplicaPerfil()}}catch(e){}}
     if(!S.nome&&!S.ob.done){const n=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'';S.nome=String(n).trim().split(/\s+/)[0]||''}
   }catch(e){}
-  AUTH.ready=true;render();diag('entrou-fim','view='+document.getElementById('view').innerHTML.length+' tab='+S.tab+' ob='+(S.ob&&S.ob.done?1:0));
+  AUTH.ready=true;render();
 }
 let _lastPf=0;
 async function atualizaPlano(){
@@ -2709,14 +2708,14 @@ async function atualizaPlano(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizaPlano()});
 window.addEventListener('focus',atualizaPlano);
-async function authInit(){diag('authInit');
+async function authInit(){
   if(S.guest){zeraLocal()}
   try{
-    sb.auth.onAuthStateChange((ev,ses)=>{diag('ev:'+ev,ses&&ses.user?'com usuario':'sem usuario');
+    sb.auth.onAuthStateChange((ev,ses)=>{
       if(ev==='SIGNED_OUT'){_setting=null;AUTH.user=null;CL.ok=false;AUTH.ready=true;render()}
       else if(ses&&ses.user&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED')){if(!AUTH.user||AUTH.user.id!==ses.user.id)setTimeout(()=>entrou(ses.user),0)}
     });
-    const {data}=await sb.auth.getSession();diag('getSession',data&&data.session?'sessao':'sem sessao');
+    const {data}=await sb.auth.getSession();
     if(data&&data.session)entrou(data.session.user);else{AUTH.ready=true;render()}
   }catch(e){diag('getSession-erro',e&&e.message);AUTH.ready=true;render()}
 }
@@ -5524,9 +5523,10 @@ function viewOnboarding(){PFI=0;
         X4=`<div class="ip-sl x4"><div class="ip-h">Olá, ${S.nome?esc(S.nome):'Ana'}<u>Hoje</u></div><div class="xhero"><small>Ritual da manhã</small><b>Cuide de você.</b><span class="xbt">Meu ritual</span><i><em style="width:50%"></em></i><small class="xpr">2 de 4 concluídas</small></div><div class="xpe"><small>A Pellie percebeu</small><div><b>Seu foco: oleosidade.</b><span>72%</span></div></div></div>`,
         X5=(()=>{const th='royale',it=k=>k.startsWith('d:')?`<span class="xd"><img src="img/deco/${k.slice(2)}.webp" alt=""></span>`:`<span>${dimg(k,34)}</span>`,
           L=[['d:frame','niacina','hidr','d:flowers'],['vitc','d:candle','limpador','serum2'],['d:sculpture','hialu','retinol','d:succulent'],['d:diffuser','fps','calmante','d:basket']];
-          return `<div class="ip-sl x5"><div class="ip-h">Seu cantinho<u>Decorar</u></div><div class="xsh2" style="${shsVars(SHS_BY[th])}">${L.map((r,i)=>`<div class="xr2 ${i?'m':'t'}">${r.map(it).join('')}</div><img class="xpk" src="img/shelf/${th}-plank.webp" alt="">`).join('')}<img class="xen" src="img/shelf/${th}-end.webp" alt=""></div><div class="xun"><span>${ic('crown',16)}</span><div><b>Estilo Royale liberado</b><small>Nível 10</small></div></div></div>`})(),
+          return `<div class="ip-sl x5"><div class="ip-h">Seu cantinho<u>Decorar</u></div><div class="xsh2" style="--gt:url(img/shelf/${th}-top.webp);--gm:url(img/shelf/${th}-mid.webp);--art:2.9388;--arm:4.7059;--px:8%">${L.map((r,i)=>`<div class="xr2 ${i?'m':'t'}">${r.map(it).join('')}</div><img class="xpk" src="img/shelf/${th}-plank.webp" alt="">`).join('')}<img class="xen" src="img/shelf/${th}-end.webp" alt=""></div><div class="xun"><span>${ic('crown',16)}</span><div><b>Estilo Royale liberado</b><small>Nível 10</small></div></div></div>`})(),
         ph=(cls,x)=>`<div class="ipw ${cls}"><div class="ip"><div class="ips"><div class="ipi"></div>${SB}${x}${TAB}</div></div></div>`;
-        return `<div class="pwst l"><img src="img/genericos/B035.webp" alt=""><i class="pl"></i></div><div class="pwst r"><img src="img/genericos/B069.webp" alt=""><i class="pl"></i></div>`+ph('c',[X1,X2,X3,X4,X5].map((x,i)=>x.replace('<div class="ip-sl','<div style="--sd:'+i*3+'s" class="ip-sl')).join(''))})()}
+        const phx=x=>`<div class="ipw c"><div class="ip"><div class="ips"><div class="ipi"></div>${SB}${x}</div></div></div>`;
+        return `<div class="pwst l"><img src="img/genericos/B035.webp" alt=""><i class="pl"></i></div><div class="pwst r"><img src="img/genericos/B069.webp" alt=""><i class="pl"></i></div>`+phx([['pele','Análise da pele'],['cabelo','Análise do cabelo'],['cmp','Comparação de produtos'],['evo','Evolução da pele'],['hoje','Tela Hoje']].map(([n,t],k)=>`<div style="--sd:${k*3}s" class="ip-sl xi"><img src="img/pw/${n}.webp" alt="${t}" loading="eager" decoding="async"></div>`).join(''))})()}
     </div>
     <div class="pwbn" aria-hidden="true"><div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></svg><span>Rotina<br>guiada</span></div><div><svg viewBox="0 0 24 24"><path d="M7 3.5h3v3.2c1.6.6 2.5 1.8 2.5 3.5v10.3H4.5V10.2c0-1.7.9-2.9 2.5-3.5z"/><rect x="12.5" y="13" width="8" height="7.5" rx="2"/><path d="M12.5 15.5h8"/></svg><span>Produtos<br>certos para você</span></div><div><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Resultados mais<br>consistentes</span></div></div>
     <div class="pwb2"><div class="pwcard"><span class="pwbest">${ic('crown',16)}Melhor oferta</span><div class="pwn"><b>${pm}</b><span>/mês</span></div><p class="pwc">${an?`Cobrado anualmente por ${PA.p}`:sub}</p>${an?`<span class="pwdia"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.6" cy="7.6" r="1.5" fill="currentColor"/></svg><span>menos de <b>${dia}</b> por dia</span></span>`:''}</div>
@@ -6739,7 +6739,7 @@ window.addEventListener('error',e=>{telaErro((e&&e.message||'erro')+(e&&e.lineno
 window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;telaErro('promessa: '+(r&&(r.message||r.code)||r))});
 {const rg=render;render=function(){try{return rg.apply(this,arguments)}catch(e){console.error(e);telaErro((e&&e.message||e)+' '+((e&&e.stack||'').split('\n')[1]||''));}}}
 /* se a volta do login travar, depois de 10 s o app segue sozinho (mostra o login ou o app) */
-setTimeout(()=>{try{diag('trava10s','ready='+(AUTH.ready?1:0));if(!AUTH.ready){AUTH.ready=true;render()}else if(!document.getElementById('view').innerHTML.trim())render()}catch(e){telaErro(e&&e.message)}},10000);
+setTimeout(()=>{try{if(!AUTH.ready){AUTH.ready=true;render()}else if(!document.getElementById('view').innerHTML.trim())render()}catch(e){telaErro(e&&e.message)}},10000);
 authInit();
 /* atualização automática: se há versão nova publicada, abre ela (sem usar cache) */
 (function(){try{
