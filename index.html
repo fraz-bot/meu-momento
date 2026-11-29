@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795941074";</script>
+<script>window.MM_VER="1795942083";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1696,6 +1696,16 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .hj-gr2 h1{padding-right:84px}
 .pl-hs{position:relative}.pl-hs .sos-chip{position:absolute;right:0;top:4px}
 .rt-dup{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F3ECE4;color:#6B4A36;font-size:13.5px;line-height:1.4;text-align:left}.rt-dup svg{flex:none;color:#9A6A4E;margin-top:1px}.rt-dup b{color:#4A2A1E}
+.rt-lst{display:grid;gap:10px}.rt-lst:empty{display:none}
+.rt-lsh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px}.rt-lsh small{color:var(--muted);font-size:13px}
+.rt-upd{align-self:flex-start;padding:0;font-size:13px}
+.rt-xs{display:grid;gap:12px}
+.pl-atn{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A5745A;margin:2px 0 6px}
+.pl-all{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:none;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:#8C4A33;cursor:pointer}.pl-all[aria-expanded=true] svg{transform:rotate(-90deg)}
+.pl-lks{display:flex;justify-content:center;gap:18px;margin-top:10px}.pl-lks button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 2px;font:inherit;font-size:14px;font-weight:600;color:#7C5A4B;cursor:pointer}
+.ev2-t small{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A5745A}.ev2-t h1{margin:4px 0 2px;font-family:var(--f-display,Georgia,serif);font-size:clamp(28px,8vw,34px);color:#4A2A1E;line-height:1.1}.ev2-t p{margin:0;color:#7C5A4B}
+.ev2-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ev2-ph figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#F3E6DB;box-shadow:0 8px 20px rgba(150,100,70,.12)}.ev2-ph img{width:100%;height:100%;object-fit:cover;display:block}.ev2-ph figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,252,249,.92);color:#4A2A1E;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}.ev2-ph .no{display:grid;place-items:center;color:#B08A74}
+.ev2-h{display:grid;justify-items:center;text-align:center;gap:2px;background:#FFFCF9;border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(150,100,70,.1)}.ev2-h small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A5745A}.ev2-h b{font-size:18px;color:#4A2A1E}.ev2-h strong{font-family:var(--f-display,Georgia,serif);font-size:56px;line-height:1;color:#B9472C;display:flex;align-items:baseline;gap:6px}.ev2-h.ok strong{color:#3F7A55}.ev2-h strong em{font-style:normal;font-family:inherit;font-size:16px;color:#7C5A4B}.ev2-h span{font-size:14px;color:#7C5A4B}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -2467,7 +2477,7 @@ function goTab(t,sub){navPush();
   if(t!=='pele'&&t!=='analise'&&t!=='diario')S.okMsg=null;
   if(t==='analise'){S.tab='pele';S.peleSub='analise'}
   else if(t==='diario'){S.tab='pele';S.peleSub='evo'}
-  else{if(t==='mais')S.maisFrom=(sub&&S.tab!=='mais')?S.tab:(sub?S.maisFrom:null);S.tab=t;if(t==='mais'){S.maisSub=sub||null;if(sub==='comunidade')commStart()}if(t==='pele'&&sub){if(sub==='cabelo')S.tab='cabelo';else{S.area='pele';S.peleSub=sub}}if(t==='rotina'&&sub)S.period=sub;if(t==='produtos'){S.prodSub=sub==='rec'||sub==='cmp'?sub:sub==='shelf'||S.plus?'shelf':'rec';S.pkList=S.prodSub==='rec';S.pkDet=null}}
+  else{if(t==='mais')S.maisFrom=(sub&&S.tab!=='mais')?S.tab:(sub?S.maisFrom:null);S.tab=t;if(t==='mais'){S.maisSub=sub||null;if(sub==='comunidade')commStart()}if(t==='pele'&&sub){if(sub==='cabelo')S.tab='cabelo';else if(sub==='nova'){S.area='pele';S.peleSub='analise';S.pleCap=true;S.pv=null;S.file=null;S.photo=null;S.photoQ=null;S.err=null;S.okMsg=null}else{S.area='pele';S.peleSub=sub}}if(t==='rotina'&&sub)S.period=sub;if(t==='produtos'){S.prodSub=sub==='rec'||sub==='cmp'?sub:sub==='shelf'||S.plus?'shelf':'rec';S.pkList=S.prodSub==='rec';S.pkDet=null}}
   render();window.scrollTo(0,0);
 }
 function nextStep(){
@@ -3126,7 +3136,7 @@ function ritAct(v){
   if(a==='start'){const per=b,st=ritSteps(per);S.unl=S.unl||{};if(bloq(per)>0)S.unl[hoje()+per]=true;
     const l=dayLog(),t=l.tr||(l.tr={}),tr=t[per]||(t[per]={});if(!tr.a)tr.a=Date.now();
     S.rit={per,i:ritFirst(per,st),dir:'f',fresh:true};render();window.scrollTo(0,0);return}
-  if(a==='full'){S.rotFull=true;render();window.scrollTo(0,0);return}
+  if(a==='full'){render();const el=document.querySelector('.rt-lst');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(a==='home'){S.rotFull=false;render();window.scrollTo(0,0);return}
   if(!R)return;
   const per=R.per,st=ritSteps(per);
@@ -3205,7 +3215,7 @@ function ritRec(){
   const falta=[];['m','n'].forEach(p=>{const used=new Set();(p==='m'?getR().m:getR().n).forEach(k=>{const it=ritProd(k,p,used);if(it)used.add(it.id);else if(!falta.includes(P[k].n))falta.push(P[k].n)})});
   if(falta.length)return{t:'Faltam produtos na sua prateleira',s:`Você ainda não tem: ${falta.slice(0,3).map(esc).join(', ')}${falta.length>3?' e mais '+(falta.length-3):''}. Veja sugestões.`,go:'produtos'};
   const d=S.result&&S.result.d;if(d){const dias=Math.floor((Date.now()-new Date(d+'T12:00:00'))/864e5);
-    if(dias>=30)return{t:'Faz '+dias+' dias desde a sua última análise',s:'Uma nova análise ajuda a comparar e a ajustar a sua rotina.',go:'pele|analise'}}
+    if(dias>=14)return{t:'Faz '+dias+' dias desde a sua última análise',s:'Tire uma foto nova e veja o que mudou na sua pele.',go:'pele|nova'}}
   return null}
 function rotHome(){
   const per=S.period,h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',nm=S.nome?', '+esc(S.nome):'';
@@ -3226,11 +3236,12 @@ function rotHome(){
     <div class="rt-gr"><h1>${sd}${nm}.</h1><p class="rt-dt">${dtx}</p><p class="rt-rs">${rp}</p></div>
     <div class="rt-pcs">${card('m')}${card('n')}</div>
     ${cta}
+    <div class="rt-lst">${S.rot?viewRotinaFull(true):''}</div>
     <div class="rt-ac"><h3>Seu acompanhamento</h3>
       <div class="rt-wk">${wk}</div>
       <div class="rt-nums"><div><b>${streak()}</b><span>${streak()===1?'dia seguido':'dias seguidos'}</span></div><div><b>${nw}/7</b><span>dias nesta semana</span></div><div><b>${etapas}</b><span>etapas concluídas</span></div></div></div>
     ${rec?`<button class="rt-rec" ${rec.go?`data-go="${rec.go}"`:`data-rit="${rec.act}"`}><span class="rt-rci">${ic('sparkle',24)}</span><span><b>${rec.t}</b><small>${rec.s}</small></span>${ic('chev',18)}</button>`:''}
-    <button class="rt-all" data-rit="full">${ic('routine',16)}Ver todas as etapas e meus produtos</button></div>`}
+    ${rotExtras(per)}</div>`}
 /* ===== Rotina do cabelo (só existe com avaliação capilar concluída: S.hres) ===== */
 const hairOk=()=>!!(S.hres&&S.hres.tipo);
 const HDN=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'],HDL=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
@@ -3323,10 +3334,13 @@ function raAct(v){const [a,b]=v.split('|'),y=window.scrollY;
   if(a==='hd'){const k=hoje(),L=S.hlog||(S.hlog={}),l=L[k]||(L[k]=[]),i=l.indexOf(b);if(i>=0)l.splice(i,1);else l.push(b);save();render();window.scrollTo(0,y);return}}
 function viewRotina(){
   if(S.rit)return ritView();
-  if(S.rotFull)return `<div class="stack"><button class="chip" data-rit="home" style="align-self:flex-start">${ic('back',14)}Voltar ao ritual</button></div>`+viewRotinaFull();
+  if(S.rotFull)S.rotFull=false;
   if(hairOk()||bqDone())return viewRotinaHub();
   return rotHome()}
-function viewRotinaFull(){
+/* O que antes ficava escondido em "Mais da sua rotina": cada item aparece com o próprio nome (29/11) */
+function rotExtras(per){let t='',h='',d='';try{t=tratRot(per)}catch(e){}try{h=S.hres?hairRot():''}catch(e){}try{d=dicaCard()}catch(e){}
+  return (t||h||d)?`<div class="rt-xs">${t}${h}${d}</div>`:''}
+function viewRotinaFull(soLista){
   const R_=getR(),per=S.period,ks=per==='m'?R_.m:R_.n,stA=(()=>{try{return ritSteps(per)}catch(e){return ks.map(k=>({t:'k',k}))}})(),n=stA.length,fe=stA.filter(x=>ritDone(per,x)).length,okp=ritDoneAll(per);
   const an=(S.analises||[]).slice().sort((x,y)=>x.d<y.d?-1:1).pop(),dtA=an?new Date(an.d+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'}):'';
   const rp=S.rot&&S.rot.resumo?esc(S.rot.resumo):'Faça a análise do rosto para personalizar a sua rotina.';
@@ -3338,6 +3352,13 @@ function viewRotinaFull(){
   const nc=conflitos().length,fn=faseNota(),nmP=per==='m'?'manhã':'noite',meus=temP().filter(i=>inRot(i,per)),fora=temP().filter(i=>!inRot(i,per));
   const prow=i=>{const d=shDone(per,i.id);return `<div class="r2-r2"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-shdone="${per}|${i.id}" aria-label="Marcar ${esc(i.n)}" aria-pressed="${d}">${ic('check',15)}</button><div class="r2-rb" style="cursor:default"><span class="r2-im">${shTh(i,38)}</span><span class="r2-rt"><b>${esc(i.n)}</b><small>${i.v==='evitar'?'O scanner sugeriu evitar para a sua pele':i.v==='cuidado'?'Comece aos poucos':(()=>{const k=rotKey(i);return k&&P[k]&&(per==='m'?getR().m:getR().n).includes(k)?'Passo a mais · 2º '+P[k].n.toLowerCase():'Da sua prateleira'})()}</small></span><button class="chip" data-shrot="${i.id}|${per}" style="font-size:12px;flex:none">Tirar</button></div></div></div>`};
   const row=(k,mine)=>{const f=infoAny(k),d=isDone(per,k),o=!!(S.rsx&&S.rsx[k]);return `<div class="r2-r2${o?' open':''}"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-done="${per}|${k}" aria-label="Marcar ${P[k].n}" aria-pressed="${d}">${ic('check',15)}</button><button class="r2-rb" data-act="rsx|${k}" aria-expanded="${o}"><span class="r2-im">${mine?shTh(mine,38):pimg(k,38)}</span><span class="r2-rt"><b>${P[k].n}</b><small>${mine?'Você usa: '+esc(mine.n):esc((f&&f.como)||STEPS[k]||'')}</small></span>${d?'':'<span class="xpchip">+10</span>'}${ic('chev',17)}</button></div>${o?`<div class="r2-dt"><p>${esc((f&&f.como)||STEPS[k]||'')}</p>${f&&f.motivo?`<p class="r2-mt">${esc(f.motivo)}</p>`:''}${(()=>{const ex=((P[k].t[S.tier]||P[k].t.mid)[3]||[])[0];if(!ex)return '';if(FOTOS)return prodCard(ex,k,S.tier);const ja=S.shelf.some(i=>i.n===ex&&stOf(i)==='tenho');return `<div class="rsx-p"><span>${ic('tag',14)}<em>Sugestão:</em> ${esc(ex)}</span>${ja?`<b>${ic('check',13)}Na prateleira</b>`:`<button class="chip" data-rsh="${per}|${k}">${ic('plus',13)}Prateleira</button>`}</div>`})()}</div>`:''}</div>`};
+  if(soLista)return `${fn?`<button class="alertc" data-go="mais|fase" style="border-color:var(--accent)">${ic(FASES[S.fase].i,22)}<span><b>${FASES[S.fase].t}</b><span class="small muted" style="display:block">${fn}</span></span></button>`:''}
+  ${nc?`<button class="alertc" data-go="mais|conflitos">${ic('alert',22)}<span><b>${nc} ${nc===1?'combinação':'combinações'} para cuidar</b><span class="small muted" style="display:block">Toque para ver</span></span></button>`:''}
+  ${bloq(per)?lockRow(per):''}
+  <div class="r2-sec rt-lsh"><h3>Etapas da ${nmP}</h3><small>${n} ${n===1?'etapa':'etapas'} · ~${Math.max(2,n)} min</small></div>
+  <div class="r2-ls min${render._rsw?' rsw':''}">${(()=>{let L=[];try{L=ritSteps(per)}catch(e){L=ks.map(k=>({t:'k',k}))}return L.map(x=>x.t==='k'?row(x.k,x.it):prow(x.it)).join('')})()}</div>
+  ${fora.length?`<div class="r2-add"><small>Adicionar da prateleira à rotina da ${nmP}</small><div class="regg" style="gap:6px">${fora.map(i=>`<button class="rg" style="font-size:13px" data-shrot="${i.id}|${per}">+ ${esc(i.n)}</button>`).join('')}</div></div>`:''}
+  ${S.rot?`<button class="cg-lk rt-upd" data-act="montar-rotina" ${S.rotBusy?'disabled':''}>${S.rotBusy?'Atualizando…':'Atualizar rotina com a análise mais recente'}</button>`:''}`;
   return `<div class="stack rt2">${head}
   <p class="r2-base">${ic('face',16)}<span>${an?'Baseada na sua análise de '+dtA:'Sem análise de pele ainda'}</span><button data-go="pele|analise">${an?'Refazer':'Analisar'}</button></p>
   ${norot_}
@@ -3349,7 +3370,7 @@ function viewRotinaFull(){
   <div class="r2-sec"><h3>Meus cuidados</h3></div>
   <div class="r2-ls min${render._rsw?' rsw':''}">${(()=>{let L=[];try{L=ritSteps(per)}catch(e){L=ks.map(k=>({t:'k',k}))}return L.map(x=>x.t==='k'?row(x.k,x.it):prow(x.it)).join('')})()}</div>
   ${fora.length?`<div class="r2-add"><small>Adicionar da prateleira à rotina da ${nmP}</small><div class="regg" style="gap:6px">${fora.map(i=>`<button class="rg" style="font-size:13px" data-shrot="${i.id}|${per}">+ ${esc(i.n)}</button>`).join('')}</div></div>`:!temP().length?`<div class="r2-add"><small>Guarde um produto na prateleira para usar aqui na sua rotina.</small><button class="rg" data-go="escanear">${ic('scan',14)}Escanear um produto</button></div>`:''}
-  ${(()=>{const o=!!(S.hjo&&S.hjo.rf);return `<section class="hj-x${o?' open':''}"><button class="hj-xh" data-act="hjx|rf" aria-expanded="${o}"><span><b>Mais da sua rotina</b><small>Tratamentos, cabelo na rotina e dica do dia</small></span>${ic('chev',18)}</button>${o?`<div class="hj-xb" style="display:flex;flex-direction:column;gap:12px">${tratRot(per)}${hairRot()}${dicaCard()}</div>`:''}</section>`})()}
+  ${rotExtras(per)}
   ${per==='m'?guia('Depois, a rotina da noite','Ver noite','data-go="rotina|n"'):guia('Quanto custa tudo isso?','Ver produtos','data-go="produtos|rec"')}</div>`;
 }
 
@@ -3981,12 +4002,14 @@ const PN_FOCO={oleo:'limpeza suave e hidratante leve, sem pesar',hid:'hidratante
 function pellieNota(){
   const lw=t=>t.charAt(0).toLowerCase()+t.slice(1);
   try{const cf=conflitos();if(cf.length){const [x,y,,d]=cf[0];return{h:`${ACTN[x]} e ${lw(ACTN[y])} no mesmo horário.`,s:d,b:'!',go:'mais|conflitos'}}}catch(e){}
+  /* 29/11: a cada 14 dias, convida para ver a evolução (vem antes dos outros avisos) */
+  {const r0=S.result;if(r0&&r0.d){const dd=Math.round((new Date(hoje())-new Date(r0.d))/864e5);if(dd>=14)return{h:'Hora de ver a sua evolução.',s:`Tire uma foto nova e compare com ${dd} dias atrás.`,b:dd+'d',go:'pele|nova'}}}
   try{const v=temP().map(i=>({i,d:shelfInfo(i).dias})).filter(x=>x.d<=30).sort((p,q)=>p.d-q.d)[0];if(v)return{h:v.d<0?`${v.i.n} venceu.`:`${v.i.n} vence em breve.`,s:v.d<0?'Hora de trocar.':v.d===0?'Vence hoje.':`Faltam ${v.d} ${v.d===1?'dia':'dias'}.`,b:v.d<0?'0d':v.d+'d',go:'produtos|shelf'}}catch(e){}
   try{const A=plSorted();if(A.length>=2){const x=A[A.length-2],y=A[A.length-1];const ch=PL_IND.map(q=>({q,dv:(plAt(+y[q[0]]||0,q[3])-plAt(+x[q[0]]||0,q[3]))})).filter(z=>Math.abs(z.dv)>=5).sort((p,q)=>p.dv-q.dv);
     const mel=ch[0];if(mel&&mel.dv<0)return{h:`Sua ${mel.q[1].toLowerCase()} evoluiu.`,s:'Desde sua última análise.',b:'+'+Math.abs(Math.round(mel.dv)),go:'pele|evo'};
     const pi=ch[ch.length-1];if(pi&&pi.dv>=8)return{h:`Sua ${pi.q[1].toLowerCase()} pede atenção.`,s:'Desde sua última análise.',b:'−'+Math.round(pi.dv),go:'pele|evo'}}}catch(e){}
   try{const lo=temP().map(i=>{const sn=cgSnap(i);return{i,n:sn&&sn.sc?sn.sc.v:(typeof i.nota==='number'?i.nota:null)}}).filter(x=>x.n!=null&&x.n<45).sort((p,q)=>p.n-q.n)[0];if(lo)return{h:`${lo.i.n} não é o ideal.`,s:'Nota para a sua pele. Vale rever onde ele entra.',b:String(Math.round(lo.n)),go:'produtos|shelf'}}catch(e){}
-  const r=S.result;if(r&&r.d){const dd=Math.round((new Date(hoje())-new Date(r.d))/864e5);if(dd>=14)return{h:'Hora de uma nova análise.',s:`A última foi há ${dd} dias.`,b:dd+'d',go:'pele|analise'};
+  const r=S.result;if(r&&r.d){const dd=Math.round((new Date(hoje())-new Date(r.d))/864e5);
     const x=PL_IND.map(q=>({q,a:plAt(+r[q[0]]||0,q[3])})).sort((p,q)=>q.a-p.a)[0],TK={oleo:'Niacinamida',poros:'Niacinamida',manchas:'Protetor solar',linhas:'Retinoide',hid:'Ácido hialurônico',verm:'Barreira da pele'},tip=x&&TIPS.find(t=>t[0]===TK[x.q[0]]);
     if(x)return{h:`Seu foco: ${x.q[1].toLowerCase()}.`,s:tip?`${tip[0]}: ${lw(tip[1].split('. ')[0].replace(/\.$/,''))}.`:'Veja os cuidados para hoje.',b:Math.round(+r[x.q[0]]||0)+'%',go:'cuidados'}}
   return null}
@@ -4138,6 +4161,23 @@ const plBackCap=rs=>rs?`<div class="pl-top"><button class="pl-bk" data-pv="capx"
 function plProc(){return `<div class="pl-proc"><div class="pl-orb"><i></i><i></i><i></i><span>${ic('sparkle',34)}</span></div>
   <h2>Analisando sua pele…</h2><p class="pl-msg"><span>Analisando características da sua pele</span><span>Observando oleosidade, poros e manchas</span><span>Preparando seus pontos de atenção</span></p>
   <div class="pl-ind"><i></i></div><p class="pl-priv">${ic('lock',14)} Sua foto não é guardada.</p></div>`}
+/* "Sua evolução" (29/11): aparece logo depois de uma análise nova quando há outra com 7+ dias. Fotos lado a lado, a maior melhora em destaque e as 6 notas. */
+function viewEvoNova(){const E=S.evoAD;if(!E)return '';const A=(S.analises||[]).find(a=>a.d===E.a),B=(S.analises||[]).find(a=>a.d===E.b);if(!A||!B)return '';
+  S.cmpA=E.a;S.cmpB=E.b;const dias=Math.round((new Date(E.b)-new Date(E.a))/864e5),fa=(S.fotos||[]).filter(f=>f.d===E.a).pop(),fb=(S.fotos||[]).filter(f=>f.d===E.b).pop(),pb=fb?fb.img:S.photo;
+  const ch=PL_IND.map(([k,l,i_,inv])=>({k,l,i_,inv,a:Math.round(+A[k]||0),b:Math.round(+B[k]||0),g:Math.round(plAt(+A[k]||0,inv)-plAt(+B[k]||0,inv))}));
+  const mel=ch.filter(x=>x.g>=3).sort((p,q)=>q.g-p.g),pio=ch.filter(x=>x.g<=-5).sort((p,q)=>p.g-q.g),top=mel[0];
+  const hero=top?`<div class="ev2-h ok"><small>Maior melhora</small><b>${esc(top.l)}</b><strong>${top.inv?'+':'−'}${top.g}<em>pontos</em></strong><span>${top.a}% → ${top.b}%</span></div>`
+    :pio[0]?`<div class="ev2-h"><small>Pede atenção</small><b>${esc(pio[0].l)}</b><strong>${pio[0].inv?'−':'+'}${-pio[0].g}<em>pontos</em></strong><span>Vamos ajustar a sua rotina para isso.</span></div>`
+    :`<div class="ev2-h ok"><small>Sua pele</small><b>Ficou estável</b><span>Nenhuma nota mudou muito. Constância é o que traz resultado.</span></div>`;
+  const ph=(src,t)=>src?`<figure><img src="${src}" alt="${t}"><figcaption>${t}</figcaption></figure>`:`<figure class="no"><span>${ic('face',26)}</span><figcaption>${t}</figcaption></figure>`;
+  return `<div class="stack pl-in ev2">
+    <div class="ev2-t"><small>${ic('sparkle',14)}Sua evolução</small><h1>${S.nome?esc(S.nome)+', em':'Em'} ${dias} dias</h1><p>${mel.length?`${mel.length} ${mel.length===1?'nota melhorou':'notas melhoraram'} desde ${fmtD(E.a)}.`:`Comparando ${fmtD(E.a)} com hoje.`}</p></div>
+    <div class="ev2-ph">${ph(fa&&fa.img,'Antes · '+fmtD(E.a))}${ph(pb,'Hoje')}</div>
+    ${hero}
+    <div class="pl-card ev2-l">${ch.map(x=>`<div class="pl-ev"><span class="pl-ii">${ic(x.i_,18)}</span><b>${x.l}</b><span>${x.a} → ${x.b}</span>${plDelta(x.b,x.a,x.inv)}</div>`).join('')}</div>
+    <button class="btn pl-go" data-pv="">${ic('face',18)}Ver minha análise de hoje</button>
+    ${fa?`<button class="pl-lk" data-go="pele|ba" style="justify-self:center">Comparar as fotos de perto${ic('chev',14)}</button>`:''}
+    <p class="note">Notas estimadas pela foto. Luz e ângulo parecidos deixam a comparação mais justa.</p></div>`}
 function viewAnalise(){
   const rs=S.result,nome=esc(S.nome);
   if(S.analyzing)return plProc();
@@ -4151,6 +4191,7 @@ function viewAnalise(){
       <span class="pl-ib"><b class="${plCls(plAt(v,inv))}" style="width:${Math.max(3,v)}%"></b></span><p class="small muted">${ex}</p>
       ${pr!=null?`<p class="pl-cp">Desde ${fmtD(prev.d)}: ${plDelta(v,pr,inv)}</p>`:''}</div>`}).join('')}
     <p class="note">Notas de 0 a 100, estimadas pela foto. Não são diagnóstico.</p></div>`}
+  if(pv==='evo2'){const v=viewEvoNova();if(v)return v}
   if(pv==='det'){const m=zonasAnalise(rs),L=plPri(rs);return `<div class="stack pl-in">${plBack('Detalhes da análise')}
     <div class="pl-card" style="text-align:center"><div class="row" style="justify-content:space-between"><b>Onde pede mais atenção</b><span class="pl-chip">3D</span></div>${face3d('view',m.z,'')}
     ${m.leg.length?`<div class="mleg">${m.leg.map(x=>`<span><i></i>${esc(x)}</span>`).join('')}</div>`:'<p class="small muted">Nenhuma região com nota alta nesta análise.</p>'}<p class="small muted" style="margin-top:6px">Modelo ilustrativo, não é o seu rosto.</p></div>
@@ -4171,13 +4212,13 @@ function viewAnalise(){
   return `<div class="stack pl-in">${S.okMsg==='pele'?`<div class="pl-ok" role="status">${ic('check',18)}<span><b>Avaliação concluída, ${nome}!</b> Veja o resultado abaixo. Sua rotina é montada com base nele.</span></div>`:''}
   <div class="pl-hero"><div class="pl-hk">Última análise · ${fmtD(rs.d)}</div><h2>Sua pele, ${nome}</h2>
     <div class="pl-hb pl-hb1"><div class="pl-pic">${pic}</div><div class="pl-hr"><span class="pl-type">${ic('drop',14)}Pele ${esc(String(rs.tipo).toLowerCase())}</span><p class="small muted" style="margin:0">${esc(rs.resumo)}</p></div></div>
-    <div class="pl-bars">${PL_IND.map(([k,l,i_,inv])=>plBar(l,rs[k],inv,i_)).join('')}<div class="lgd pl-lgn"><span class="lgo">Favorável</span><span class="lgm">Cuidado</span><span class="lga">Atenção</span></div><p class="note" style="margin-top:6px">Notas de 0 a 100, estimadas pela foto.</p></div>
+    ${(()=>{/* 29/11: mostra as 3 notas que mais pedem atenção; as 6 ficam a um toque */const all=!!S.plAll,L=PL_IND.map((x,j)=>[x,j]).sort((A,B)=>(plAt(rs[B[0][0]],B[0][3])-plAt(rs[A[0][0]],A[0][3]))||(A[1]-B[1])),vis=all?PL_IND:L.slice(0,3).sort((A,B)=>A[1]-B[1]).map(x=>x[0]);
+      return `<div class="pl-bars">${all?'':'<small class="pl-atn">O que mais pede atenção</small>'}${vis.map(([k,l,i_,inv])=>plBar(l,rs[k],inv,i_)).join('')}${all?'<div class="lgd pl-lgn"><span class="lgo">Favorável</span><span class="lgm">Cuidado</span><span class="lga">Atenção</span></div><p class="note" style="margin-top:6px">Notas de 0 a 100, estimadas pela foto.</p>':''}<button class="pl-all" data-act="pl-all" aria-expanded="${all}">${all?'Mostrar menos':'Ver as 6 notas'}${ic('chev',14)}</button></div>`})()}
     <button class="pl-det" data-pv="det"><span><b>Ver detalhes</b><small>Onde pede atenção e as suas prioridades</small></span>${ic('chev',16)}</button>
     <button class="btn pl-go" data-pv="cap">${ic('camera',18)}Nova análise</button>
-    <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><button class="btn ghost" data-act="salvar-analise" style="flex:1">${ic('chart',18)}Salvar na evolução</button>${S.photo?`<button class="btn ghost" data-act="guardar-foto" style="flex:1">${ic('image',18)}Guardar foto</button>`:''}</div>
+    <div class="pl-lks"><button data-act="salvar-analise">${ic('chart',15)}Salvar na evolução</button>${S.photo?`<button data-act="guardar-foto">${ic('image',15)}Guardar foto</button>`:''}</div>
     ${S.rotErr?`<p class="note" style="color:var(--alert)">${esc(S.rotErr)}</p>`:''}</div>
   ${S.rot?'':S.rotBusy?`<div class="pl-row"><span class="pl-ri">${ic('routine',22)}</span><span><b>Montando a sua rotina…</b><small>Aguarde</small></span></div>`:`<button class="pl-row" data-act="montar-rotina"><span class="pl-ri">${ic('routine',22)}</span><span><b>Agora, a sua rotina</b><small>Montar com base na análise</small></span>${ic('chev',16)}</button>`}
-  <button class="pl-sos" data-go="sos">${ic('spot',18)}<span>Apareceu uma espinha ou irritação? <b>Pellie SOS</b></span>${ic('chev',14)}</button>
   ${rs.atencao?`<p class="note" style="color:var(--warn)">${esc(rs.atencao)}</p>`:''}
   <p class="note">Não é diagnóstico. Pinta que muda ou ferida que não cicatriza: procure um dermatologista.</p></div>`;
 }
@@ -5997,6 +6038,7 @@ document.addEventListener('click',e=>{
   else if(d.act==='apagar-ask'){S.askDel=true;render()}
   else if(d.act==='apagar-nao'){S.askDel=false;render()}
   else if(d.act==='apagar'){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY)}catch(e){}render();window.scrollTo(0,0)}
+  else if(d.act==='pl-all'){S.plAll=!S.plAll;render()}
   else if(d.act==='salvar-analise'&&S.result){
     putEntry({d:hoje(),hid:S.result.hid,oleo:S.result.oleo,irr:S.result.verm,nota:'Análise por foto.'});
     xp(15,'Registro no diário','di');S.tab='pele';S.peleSub='evo';gameCheck();render();window.scrollTo(0,0);toast('Salvo no diário');
@@ -6081,7 +6123,8 @@ async function analisar(){
       desafio:['oleo','poros','linhas','manchas','verm','resseca'].includes(r.desafio)?r.desafio:null,desafioReg:(Array.isArray(r.desafio_regioes)?r.desafio_regioes:[]).map(String).filter(x=>ZONAS.some(z=>z[0]===x)).slice(0,3),forte:r.ponto_forte?String(r.ponto_forte).slice(0,40):null,prioridades:(Array.isArray(r.prioridades)?r.prioridades:[]).slice(0,3).map(String),atencao:r.atencao?String(r.atencao):null,zonas:(r.zonas&&typeof r.zonas==='object')?{manchas:(Array.isArray(r.zonas.manchas)?r.zonas.manchas:[]).map(String).slice(0,5),verm:(Array.isArray(r.zonas.verm)?r.zonas.verm:[]).map(String).slice(0,5)}:null};ok=true;S.analises=[...S.analises.filter(a=>a.d!==S.result.d),{...S.result}].slice(-30);S.nAn++;uso().an++;xp(50,'Análise concluída','an');if(S.photo)addFoto(S.photo,true)}
   }catch(e){const c=e&&e.code;S.err=c==='srv'?e.msg:(c in ERR?ERR[c]:'Algo deu errado. Toque em analisar de novo.');
     if(c==='srv'&&!S.ob.done&&((e.cod==='limite_gratis'&&/gratuita/.test(e.msg||''))||e.cod==='plus')){S.err=null;S.semGratis=true}}
-  if(ok){S.okMsg='pele';S.semGratis=false;S.pleCap=false;S.pv=null}
+  if(ok){S.okMsg='pele';S.semGratis=false;S.pleCap=false;S.pv=null;
+    try{if(S.ob.done){const ant=plSorted().filter(a=>a.d<S.result.d).pop();if(ant&&(new Date(S.result.d)-new Date(ant.d))/864e5>=7){S.evoAD={a:ant.d,b:S.result.d};S.pv='evo2';S.okMsg=null}}}catch(e){}}
   S.analyzing=false;gameCheck();if(S.semGratis&&!S.ob.done&&obStepAtual()==='scan')obIr('pronta');render();
   if(ok){if(S.ob.done)toast('Avaliação da pele concluída');window.scrollTo(0,0);if(S.plus)montarRotina()}
 }
@@ -6319,7 +6362,7 @@ document.addEventListener('keydown',e=>{if(!shEd.active)return;if(e.key==='Escap
 function pwTela(){const sv=S.ob.step;S.ob.step=obSteps().indexOf('pronta');let h='';try{h=viewOnboarding()}finally{S.ob.step=sv}return h}
 function pwAbrir(){S.pwOver=true;S.pwSheet=false;S.ofOpen=false;try{hapt()}catch(_){}render()}
 /* quem não assina pode navegar e cuidar da conta; qualquer outra ação abre o paywall */
-const LIVRE_ACTS=/^(gback|mais-back|mais-voltar|abrir-mais|ast-back|ast-menu|ast-foco-off|pf-back|pf-close|pf-det|retro-fechar|tour-.*|fechar-cele|scan-close|bq-back|qz-volta|sair-conta|sair-app|entrar|login-.*|plano-atualizar|plus-refresh|aceitar-consent|cons-.*|pw-.*|ob-.*|of-.*|notif-.*|rem-toggle|baixar-dados|conta-apagar.*|apagar-nao|cloud-toggle|editar-perfil|convite-colar|cam-ajuda|cam-fechar)$/;
+const LIVRE_ACTS=/^(pl-all|gback|mais-back|mais-voltar|abrir-mais|ast-back|ast-menu|ast-foco-off|pf-back|pf-close|pf-det|retro-fechar|tour-.*|fechar-cele|scan-close|bq-back|qz-volta|sair-conta|sair-app|entrar|login-.*|plano-atualizar|plus-refresh|aceitar-consent|cons-.*|pw-.*|ob-.*|of-.*|notif-.*|rem-toggle|baixar-dados|conta-apagar.*|apagar-nao|cloud-toggle|editar-perfil|convite-colar|cam-ajuda|cam-fechar)$/;
 function bloqueia(d){if(d.act)return !LIVRE_ACTS.test(d.act);
   if(d.rit!==undefined)return !['back','exit','home'].includes(d.rit);
   if(d.ra!==undefined)return d.ra==='edit'||d.ra==='save';
