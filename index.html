@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795942083";</script>
+<script>window.MM_VER="1795943230";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1706,6 +1706,8 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .ev2-t small{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A5745A}.ev2-t h1{margin:4px 0 2px;font-family:var(--f-display,Georgia,serif);font-size:clamp(28px,8vw,34px);color:#4A2A1E;line-height:1.1}.ev2-t p{margin:0;color:#7C5A4B}
 .ev2-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ev2-ph figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#F3E6DB;box-shadow:0 8px 20px rgba(150,100,70,.12)}.ev2-ph img{width:100%;height:100%;object-fit:cover;display:block}.ev2-ph figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,252,249,.92);color:#4A2A1E;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}.ev2-ph .no{display:grid;place-items:center;color:#B08A74}
 .ev2-h{display:grid;justify-items:center;text-align:center;gap:2px;background:#FFFCF9;border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(150,100,70,.1)}.ev2-h small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A5745A}.ev2-h b{font-size:18px;color:#4A2A1E}.ev2-h strong{font-family:var(--f-display,Georgia,serif);font-size:56px;line-height:1;color:#B9472C;display:flex;align-items:baseline;gap:6px}.ev2-h.ok strong{color:#3F7A55}.ev2-h strong em{font-style:normal;font-family:inherit;font-size:16px;color:#7C5A4B}.ev2-h span{font-size:14px;color:#7C5A4B}
+/* barra de abas sempre por cima do conteúdo (a prateleira do Seu cantinho passava na frente) 29/11 */
+body>nav{z-index:20}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -2287,7 +2289,7 @@ const DEF=()=>({nome:'',convite:'',sol:null,agua:null,acido:null,gestT:null,hrot
   analyzing:false,photo:null,file:null,result:null,err:null,rot:null,rotBusy:false,rotErr:null,
   bq:{},bqRun:false,bqi:0,pfArea:null,prodFile:null,prodPhoto:null,prodResult:null,prodErr:null,prodBusy:false,prods:[],log:{},shelf:[],sosHist:[],chat:[],astFoco:null,astSg:false,astDraft:'',astBusy:false,astErr:null,astMenu:false,astFrom:null,sosFile:null,sosPhoto:null,sosBusy:false,sosErr:null,sosRes:null,fotos:[],analises:[],cmpA:null,cmpB:null,reg:{sono:null,est:null,agua:null,sol:null,ciclo:false,doce:false},area:'pele',hq:{quim:null,calor:null,lav:null},hres:null,hFile:null,hPhoto:null,hBusy:false,hErr:null,tema:'rosa',quiz:{},qi:0,unl:{},rem:{on:false,m:'07:30',n:'21:30'},notif:{on:false},ativos:[],ing:{evitar:[],fav:[]},fase:'padrao',plus:false,uso:null,cloud:false,cloudAt:null,maisSub:null,draft:'',prodSub:'rec',xp:0,badges:{},once:{},nAn:0,peleSub:'analise',cele:null,celeQ:[],diary:[]});
 const S=DEF();
-const KEY='mm_v1',SAVED=['rtTm','period','perMan','eclHint','nome','convite','sol','acido','gestT','ob','ans','pele','pref','sens','gest','age','tier','result','rot','prods','diary','log','shelf','fotos','avatar','analises','hq','hres','tema','quiz','rem','ativos','ing','fase','plus','uso','cloud','cloudAt','xp','badges','once','nAn','hrot','notif','meta','zonas','idade','sosHist','hsch','hlog','bq','chat','guest','cg','tour','tips','shd','cmpH','cmpP','retro','avx','astCota','ofVisto','oferta','shAutoD'];
+const KEY='mm_v1',SAVED=['rtTm','period','perMan','eclHint','nome','convite','sol','acido','gestT','ob','ans','pele','pref','sens','gest','age','tier','result','rot','prods','diary','log','shelf','fotos','avatar','analises','hq','hres','tema','quiz','rem','ativos','ing','fase','plus','uso','cloud','cloudAt','xp','badges','once','nAn','hrot','notif','meta','zonas','idade','sosHist','hsch','hlog','bq','chat','guest','cg','tour','tips','shd','cmpH','cmpP','retro','avx','astCota','ofVisto','oferta','shAutoD','bqD'];
 function save(){try{const o={};SAVED.forEach(k=>o[k]=S[k]);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}if(typeof cloudPush==='function')cloudPush();if(typeof agendarNotif==='function'&&nativoNotif())agendarNotif()}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)SAVED.forEach(k=>{if(j[k]!==undefined)S[k]=j[k]})}catch(e){}}
 const pad=n=>String(n).padStart(2,'0');
@@ -2371,13 +2373,27 @@ const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maxim
 const mes=k=>{const [p,m]=P[k].t[S.tier];return p/m};
 const custoTier=t=>Math.round(routineKeys().reduce((a,x)=>{const [p,m]=P[x].t[t];return a+p/m},0));
 /* Produtos indicados pela análise de pele entram sozinhos na prateleira (28/11, pedido do Lucas). Ficam como "Quero comprar" com a origem; a pessoa marca "Tenho" quando tiver. */
-function shIndKey(){if(!S.result)return '';try{ajustaRot()}catch(e){}let ks=[];try{ks=routineKeys().filter(k=>P[k])}catch(e){}return (S.result.d||'')+'|'+ks.join(',')}
-function shIndica(){if(!S.result||!Array.isArray(S.shelf))return 0;try{ajustaRot()}catch(e){}let ks=[];try{ks=routineKeys().filter(k=>P[k])}catch(e){return 0}const d=S.result.d||hoje();let n=0;
+/* indicados de cabelo (análise do cabelo) e do corpo (quiz do corpo) também entram na prateleira (29/11) */
+const SH_IND=['analise','cabelo','corpo'];
+function shIndExtra(){const L=[];
+  try{if(S.hres&&S.hres.tipo){const mk=S.hres.marcas||{};hairPlan(S.hres).produtos.forEach(x=>{const n=((mk[x.k]||{})[S.tier])||x.passo;if(n)L.push({k:'h:'+x.k,n,tp:x.passo,cat:'cabelo',src:'cabelo',d:S.hres.d||hoje()})})}}catch(e){}
+  try{if(typeof bqDone==='function'&&bqDone()){const q=S.bq||{},T=bqTips().map(t=>t[0]),sf=(q.fragr==='sim'||q.pele==='sens')?' sem fragrância':'',d=S.bqD||(S.bqD=hoje());
+    L.push({k:'c:hidr',n:(T.includes('Hidratante mais denso')?'Hidratante corporal denso':'Hidratante corporal')+sf,tp:'Hidratante corporal',cat:'corpo',src:'corpo',d});
+    if(T.includes('Protetor solar no corpo'))L.push({k:'c:fps',n:'Protetor solar corporal',tp:'Protetor solar corporal',cat:'corpo',src:'corpo',d});
+    if(T.includes('Esfoliação suave'))L.push({k:'c:esf',n:'Esfoliante corporal suave',tp:'Esfoliante corporal',cat:'corpo',src:'corpo',d})}}catch(e){}
+  return L}
+function shIndKey(){if(!S.result&&!S.hres&&!S.bq)return '';try{ajustaRot()}catch(e){}let ks=[];try{ks=S.result?routineKeys().filter(k=>P[k]):[]}catch(e){}return ((S.result&&S.result.d)||'')+'|'+ks.join(',')+'|'+shIndExtra().map(x=>x.k+'='+x.n).join(',')}
+function shIndica(){if(!Array.isArray(S.shelf))return 0;let n=0;
+  if(S.result){try{ajustaRot()}catch(e){}let ks=[];try{ks=routineKeys().filter(k=>P[k])}catch(e){ks=[]}const d=S.result.d||hoje();
   /* indicações antigas que saíram da rotina e a pessoa nunca marcou como Tenho saem da prateleira */
   S.shelf=S.shelf.filter(i=>!(i.src==='analise'&&stOf(i)==='quero'&&!ks.includes(i.k)));
   ks.forEach(k=>{const t=P[k].t[(S.ptier&&S.ptier[k])||S.tier]||P[k].t.mid,nome=(t[3]||[])[0]||P[k].n;
     const ja=S.shelf.find(i=>i.src==='analise'&&i.k===k);if(ja){if(stOf(ja)==='quero')ja.srcD=d;return}
-    if(S.shelf.some(i=>i.n===nome))return;S.shelf.push({id:String(Date.now()+n),n:nome,tp:P[k].n,k,st:'quero',src:'analise',srcD:d,meses:12});n++});
+    if(S.shelf.some(i=>i.n===nome))return;S.shelf.push({id:String(Date.now()+n),n:nome,tp:P[k].n,k,st:'quero',src:'analise',srcD:d,meses:12});n++})}
+  const X=shIndExtra(),xk=X.map(x=>x.k);
+  S.shelf=S.shelf.filter(i=>!((i.src==='cabelo'||i.src==='corpo')&&stOf(i)==='quero'&&!xk.includes(i.k)));
+  X.forEach(x=>{const ja=S.shelf.find(i=>i.src===x.src&&i.k===x.k);if(ja){if(stOf(ja)==='quero'){ja.srcD=x.d;ja.n=x.n}return}
+    if(S.shelf.some(i=>i.n===x.n))return;S.shelf.push({id:String(Date.now()+n),n:x.n,tp:x.tp,cat:x.cat,k:x.k,st:'quero',src:x.src,srcD:x.d,meses:12});n++});
   S.shAutoD=shIndKey();return n}
 const shDia=d=>d?String(d).split('-').reverse().slice(0,2).join('/'):'';
 function routineKeys(){return [...new Set([...getR().m,...getR().n])]}
@@ -3439,7 +3455,7 @@ function shelfViz(it){it=it.filter(x=>stOf(x)!=='acabou');
     if(x&&ed){const nm=esc(x.n);c+=`<div class="sbot sl"><div class="shp${stOf(x)==='quero'?' want':''}" data-shid="${esc(x.id)}" tabindex="0" role="group" aria-label="${nm}, posição ${idx+1} de ${n}"><div class="shpi">${x.img&&x.imgv===3?`<img class="shcut" src="${x.img}" alt="">`:FOTOS?shelfThumb(x):gShelf(x,62)}</div>
       <button class="shx" data-shed="x|${esc(x.id)}" aria-label="Remover ${nm} da prateleira">${ic('x',13)}</button>
       <button class="sr" data-shed="mv|${esc(x.id)}|-1" aria-label="Mover ${nm} para trás">Mover para trás</button><button class="sr" data-shed="mv|${esc(x.id)}|1" aria-label="Mover ${nm} para frente">Mover para frente</button></div></div>`}
-    else if(x){const ex=stOf(x)==='tenho'?shelfInfo(x).cls:'';c+=`<button class="sbot shb${stOf(x)==='quero'&&x.src!=='analise'?' want':''}${x.src==='analise'&&stOf(x)==='quero'?' ind':''}" data-shopen="${esc(x.id)}" aria-label="Ver detalhes de ${esc(x.n)}${stOf(x)==='quero'?' (quero comprar)':''}${ex==='out'?', vencido':ex==='soon'?', vence em breve':''}">${x.img&&x.imgv===3?`<img class="shcut" src="${x.img}" alt="">`:FOTOS?shelfThumb(x):gShelf(x,62)}${ex?`<i class="shb-w ${ex}" aria-hidden="true"></i>`:''}</button>`}
+    else if(x){const ex=stOf(x)==='tenho'?shelfInfo(x).cls:'';c+=`<button class="sbot shb${stOf(x)==='quero'&&!SH_IND.includes(x.src)?' want':''}${SH_IND.includes(x.src)&&stOf(x)==='quero'?' ind':''}" data-shopen="${esc(x.id)}" aria-label="Ver detalhes de ${esc(x.n)}${stOf(x)==='quero'?' (quero comprar)':''}${ex==='out'?', vencido':ex==='soon'?', vence em breve':''}">${x.img&&x.imgv===3?`<img class="shcut" src="${x.img}" alt="">`:FOTOS?shelfThumb(x):gShelf(x,62)}${ex?`<i class="shb-w ${ex}" aria-hidden="true"></i>`:''}</button>`}
     else if(idx===n)c+=`<button class="sbot sgh" data-go="escanear" aria-label="Adicionar produto">${ic('plus',22)}</button>`;
     else c+='<div class="sbot"></div>'}
     h+=`<div class="srow ${r===0?'r0':'rm'}">${c}</div><div class="splank${r===L.R-1?' last':''}"></div>`}
@@ -3451,9 +3467,9 @@ const SH_PU=[[/protetor|fps|solar|sunscreen/,'Protege a pele dos raios UV, ajuda
 function shPurp(i){const sn=typeof cgSnap==='function'?cgSnap(i):null,f=sn&&sn.cmp&&sn.cmp.finalidade;if(f)return String(f);
   if(i.cat==='cabelo')return '';const t=cgNorm((i.n||'')+' '+(i.tp||''));const m=SH_PU.find(([r])=>r.test(t));return m?m[1]:''}
 function viewShelf(){
-  const rmS=new Set(shEd.active?shEd.removed.map(r=>r.item.id):[]),all=S.shelf.filter(i=>!rmS.has(i.id)),F=S.shF||'todos',it=all.filter(i=>F==='todos'||shCat(i)===F),soon=shelfSoon().length,nT=temP().length,nQ=all.filter(i=>stOf(i)==='quero'&&i.src!=='analise').length,nI=all.filter(i=>stOf(i)==='quero'&&i.src==='analise').length;S.shOpen=S.shOpen||{};
+  const rmS=new Set(shEd.active?shEd.removed.map(r=>r.item.id):[]),all=S.shelf.filter(i=>!rmS.has(i.id)),F=S.shF||'todos',it=all.filter(i=>F==='todos'||shCat(i)===F),soon=shelfSoon().length,nT=temP().length,nQ=all.filter(i=>stOf(i)==='quero'&&!SH_IND.includes(i.src)).length,nI=all.filter(i=>stOf(i)==='quero'&&SH_IND.includes(i.src)).length;S.shOpen=S.shOpen||{};
   const ab=it.filter(i=>stOf(i)==='acabou');
-  return `<div class="stack pk pl-in">${pkHead('Minha prateleira',`${nT||!nI?`${nT} ${nT===1?'produto':'produtos'}`:''}${nT&&nI?' · ':''}${nI?`${nI} ${nI===1?'indicado':'indicados'} pela sua análise`:''}${nQ?` · ${nQ} para comprar`:''}${soon?` · ${soon} vencendo`:''}`)}
+  return `<div class="stack pk pl-in">${pkHead('Minha prateleira',`${nT||!nI?`${nT} ${nT===1?'produto':'produtos'}`:''}${nT&&nI?' · ':''}${nI?`${nI} ${nI===1?'indicado':'indicados'} para você`:''}${nQ?` · ${nQ} para comprar`:''}${soon?` · ${soon} vencendo`:''}`)}
     ${shelfViz(it)}
     ${it.length?`${it.filter(i=>stOf(i)!=='acabou').length&&!shEd.active?`${temP().length?`<button class="shsh-b" data-shshare="1">${ic('share',18)}Compartilhar minha prateleira</button>`:''}<p class="small muted shtip">Toque em um produto para ver a nota, a rotina e a validade.</p>`:''}${ab.length?`<div class="shacab"><small>Acabaram</small>${ab.map(i=>`<button class="chip" data-shopen="${esc(i.id)}">${esc(i.n)}</button>`).join('')}</div>`:''}`
       :`<div class="pl-card" style="text-align:center"><h3>${all.length?'Nenhum produto nesta categoria':'Sua prateleira está vazia'}</h3><p class="small muted" style="margin-top:4px">${all.length?'Escolha outra categoria acima.':'Escaneie um produto e guarde aqui.'}</p></div>`}
@@ -6229,10 +6245,10 @@ function shSheet(){const i=S.shSel&&S.shelf.find(x=>x.id===S.shSel);if(!i)return
   let per=[];try{['m','n'].forEach(p=>{if(ritSteps(p).some(x=>(x.it&&x.it.id===i.id)||x.id===i.id))per.push(p==='m'?'manhã':'noite')})}catch(e){}
   const ask=S.shRmAsk===i.id;
   return `<button class="shs-bg" data-shsx="close" aria-label="Fechar" tabindex="-1"></button><div class="shs" role="dialog" aria-modal="true" aria-labelledby="shs-t"><i class="scs-grip" aria-hidden="true"></i>
-   <div class="shs-h">${shTh(i,64)}<div class="shs-n"><h3 id="shs-t">${esc(i.n)}</h3><em class="pk-st ${st}${i.src==='analise'&&st==='quero'?' ind':''}">${i.src==='analise'&&st==='quero'?'Indicado para você':{tenho:'Em uso',quero:'Quero comprar',acabou:'Acabou'}[st]}</em></div><button class="shs-x" data-shsx="close" aria-label="Fechar">${ic('x',18)}</button></div>
+   <div class="shs-h">${shTh(i,64)}<div class="shs-n"><h3 id="shs-t">${esc(i.n)}</h3><em class="pk-st ${st}${SH_IND.includes(i.src)&&st==='quero'?' ind':''}">${SH_IND.includes(i.src)&&st==='quero'?'Indicado para você':{tenho:'Em uso',quero:'Quero comprar',acabou:'Acabou'}[st]}</em></div><button class="shs-x" data-shsx="close" aria-label="Fechar">${ic('x',18)}</button></div>
    ${(()=>{const sn=typeof cgSnap==='function'?cgSnap(i):null,cm=sn&&sn.cmp;let sc=sn&&sn.sc;if((!sc||typeof sc.v!=='number')&&typeof i.nota==='number'&&i.nota>=0)sc={v:i.nota,cls:i.nota>=70?'boa':i.nota>=45?'mod':'baixa'};if(!sc||typeof sc.v!=='number')return '';const C=PF_CLS[sc.cls]||PF_CLS.mod,ev=(cm&&cm.evitar_encontrados)||[],a0=cm&&Array.isArray(cm.alertas)&&cm.alertas[0],al=ev.length?'Tem '+ev.slice(0,2).join(' e ')+', que você prefere evitar.':a0&&a0.texto?String(a0.texto):'',qd=cm&&cm.rotina&&{manha:'de manhã',noite:'à noite',ambos:'de manhã e à noite'}[cm.rotina.periodo];
      return `<div class="shs-nt ${sc.cls}"><span class="shs-sc"><b>${Math.round(sc.v)}</b><small>de 100</small></span><div class="shs-ntt"><b>${C[0]}</b>${qd?`<p>Use ${qd}.</p>`:''}${al?`<p class="shs-al">${ic('alert',14)}<span>${esc(pfStr(al,140))}</span></p>`:''}</div></div>`})()}
-   ${i.src==='analise'?`<div class="shs-org">${ic('face',18)}<span>Adicionado pela sua <b>análise de pele de ${shDia(i.srcD)}</b>.${st==='quero'?' Quando tiver, marque Tenho.':''}</span></div>`:''}
+   ${SH_IND.includes(i.src)?`<div class="shs-org">${ic(i.src==='cabelo'?'hair':i.src==='corpo'?'drop':'face',18)}<span>Adicionado pel${i.src==='corpo'?'o seu <b>quiz do corpo':'a sua <b>análise '+(i.src==='cabelo'?'do cabelo':'de pele')} de ${shDia(i.srcD)}</b>.${st==='quero'?' Quando tiver, marque Tenho.':''}</span></div>`:''}
    ${pu?`<div class="shs-s"><b>Para que serve</b><p>${esc(pu)}</p></div>`:''}
    ${tm?`<div class="shs-s"><b>Na rotina</b><div class="pk-qr" style="padding:0;margin:6px 0 0">${[['m','sun','Manhã'],['n','moon','Noite']].map(([k,i_,t])=>`<button data-shrot="${i.id}|${k}" aria-pressed="${inRot(i,k)}" aria-label="${inRot(i,k)?'Tirar da':'Adicionar à'} rotina da ${t.toLowerCase()}">${ic(inRot(i,k)?'check':i_,14)}${t}</button>`).join('')}</div>
      <p class="shs-m">${per.length?'Aparece hoje na sua rotina da '+per.join(' e da ')+'.':'Ainda não está na sua rotina.'}</p></div>
@@ -6376,7 +6392,7 @@ document.addEventListener('click',e=>{if(S.plus||!S.ob||!S.ob.done||S.pwOver||!A
   if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h;document.body.classList.toggle('pwov-on',on);if(on)try{fitIp()}catch(_){}}return x}}
 /* oferta: o preço desce de 149,90 para 119,90 quando a folha aparece */
 {const r0=render;render=function(){const x=r0.apply(this,arguments);const el=document.getElementById('ofnew');if(el&&!el.dataset.a){el.dataset.a='1';if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){const f=v=>'R$ '+v.toFixed(2).replace('.',',');el.textContent=f(149.9);const t0=performance.now()+1250,D=850;const tk=t=>{if(!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=f(149.9-30*e);if(k<1)requestAnimationFrame(tk);else{el.textContent='R$ 119,90';el.classList.add('fim')}};requestAnimationFrame(tk)}}return x}}
-{const r1=render;render=function(){if(S.result&&S.ob&&S.ob.done&&S.shAutoD!==shIndKey()){try{shIndica();save()}catch(e){}}shSyncRot();if(shEd.active&&!(S.tab==='produtos'&&S.prodSub==='shelf'&&S.plus&&S.ob.done))shReset();if(S.shSel&&!(S.tab==='produtos'&&S.prodSub==='shelf')){S.shSel=null;S.shRmAsk=null}const x=r1.apply(this,arguments);shSheetUpd();let m=document.getElementById('shmodal');if(!m){m=document.createElement('div');m.id='shmodal';document.body.appendChild(m)}const h=shModal();if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}return x}}
+{const r1=render;render=function(){if((S.result||S.hres||S.bq)&&S.ob&&S.ob.done&&S.shAutoD!==shIndKey()){try{shIndica();save()}catch(e){}}shSyncRot();if(shEd.active&&!(S.tab==='produtos'&&S.prodSub==='shelf'&&S.plus&&S.ob.done))shReset();if(S.shSel&&!(S.tab==='produtos'&&S.prodSub==='shelf')){S.shSel=null;S.shRmAsk=null}const x=r1.apply(this,arguments);shSheetUpd();let m=document.getElementById('shmodal');if(!m){m=document.createElement('div');m.id='shmodal';document.body.appendChild(m)}const h=shModal();if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}return x}}
 /* ---------- Prateleira: estilos, decoração e recompensas (usa o XP e o nível que já existem) ---------- */
 const SHS=[
  {id:'natural',n:'Natural',lv:1,free:1,pad:12,ar:{top:4.2105,mid:4.472,plank:15.3191,end:4.1618},d:'Madeira clara e acabamento suave.'},
