@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795910298";</script>
+<script>window.MM_VER="1795911192";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1671,6 +1671,9 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .ix-ok{position:absolute;top:10px;right:12px;display:flex;gap:3px;align-items:center;font-size:11px;font-weight:700;text-decoration:none;color:#4F7A5E;background:#E7F1EA;border-radius:99px;padding:2px 7px}
 .ix-c>svg:last-child{flex:none;color:#B89A88}
 .ix-r{padding:11px 12px 11px 10px;box-shadow:none;background:#FBF4EC}.ix-r .ix-tx b{font-size:15px}.ix-r .ix-tx small{font-size:12.5px}
+.pfg-dc{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:8px}.pfg-dc li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#6B4A36}.pfg-dc li svg{flex:none;color:#B07A55;margin-top:1px}.pfg-dc b{color:#4A2A1E}
+.pfg-dc li.hi{background:#F7EDE5;border-radius:12px;padding:8px 10px;margin:0 -4px}.pfg-dc li.hi svg{color:#A0522D}
+.entry.pf-he{grid-template-columns:62px 1fr auto}.entry.pf-he>svg{color:#B89A88}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -3860,7 +3863,7 @@ function viewEscanear(){
     ${tem?`<div class="pfg-prev"><div class="pfg-th"><img src="${S.prodPhoto||''}" alt="Foto do produto"></div><div><b>Foto pronta!</b><small>Agora toque em analisar.</small></div></div>
       <button class="btn obc pfg-go" data-act="pf-start">${ic('sparkle',18)}Analisar este produto</button>
       <div class="pfg-alt"><input class="sr" id="prod-cam" type="file" accept="image/*" capture="environment"><label for="prod-cam">${ic('camera',16)}Trocar foto</label><input class="sr" id="prod-gal" type="file" accept="image/*"><label for="prod-gal">${ic('image',16)}Galeria</label></div>`
-    :`<p class="pfg-1d">${ic('sun',16)}<span>Produto em pé, com o nome visível e boa luz.</span></p>
+    :`<ul class="pfg-dc"><li>${ic('sun',16)}<span>Produto em pé, com o nome visível e boa luz.</span></li><li class="hi">${ic('alert',16)}<span><b>Só o produto:</b> sem mão, dedos ou outra parte do corpo na foto.</span></li><li>${ic('image',16)}<span>Print da internet? Prefira com <b>fundo branco</b>.</span></li></ul>
       <input class="sr" id="prod-cam" type="file" accept="image/*" capture="environment"><label for="prod-cam" class="btn obc pfg-go" style="cursor:pointer">${ic('camera',18)}Fotografar produto</label>
       <div class="pfg-alt"><input class="sr" id="prod-gal" type="file" accept="image/*"><label for="prod-gal">${ic('image',16)}Escolher da galeria</label></div>`}
     ${S.prodErr?`<p class="note" role="alert" style="color:var(--alert)">${esc(S.prodErr)}</p>`:''}`})()}
