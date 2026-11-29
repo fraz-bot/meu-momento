@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795945736";</script>
+<script>window.MM_VER="1795948009";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -2384,21 +2384,25 @@ const custoTier=t=>Math.round(routineKeys().reduce((a,x)=>{const [p,m]=P[x].t[t]
 function hairEx(x){const T=HAIRT[x.k];if(!T)return '';const b=String(x.busca||'').toLowerCase();
   if((x.k==='shampoo'||x.k==='cond')&&/caspa|antirres|limpeza profunda|raiz oleosa|oleosa/.test(b))return /caspa/.test(b)?'Shampoo anticaspa':/antirres|limpeza profunda/.test(b)?'Shampoo antirresíduo':x.k==='shampoo'?'Shampoo para raiz oleosa':'';
   const ord=[S.tier||'mid','mid','econ','prem'];for(const t of ord){const L=T[t]&&T[t][2];if(L&&L.length){const tp=String(x.passo||'').split(' ')[0];return (tp&&!new RegExp(tp,'i').test(L[0])?tp+' ':'')+L[0]}}return ''}
-const BODY_EX={hidr:{econ:'Nivea Milk Hidratação Profunda',mid:'Cetaphil Loção Hidratante',prem:'CeraVe Loção Hidratante'},
-  hidrSf:{econ:'Cetaphil Loção Hidratante',mid:'Cetaphil Loção Hidratante',prem:'CeraVe Loção Hidratante'},
-  denso:{econ:'Nivea Creme',mid:'CeraVe Creme Hidratante',prem:'CeraVe Creme Hidratante'},
-  densoSf:{econ:'CeraVe Creme Hidratante',mid:'CeraVe Creme Hidratante',prem:'CeraVe Creme Hidratante'},
-  fps:{econ:'Sundown Praia e Piscina FPS 50',mid:'Nivea Sun Protect & Hidrata FPS 50',prem:'Nivea Sun Protect & Hidrata FPS 50'}};
-const bodyEx=k=>{const o=BODY_EX[k];return o?(o[S.tier]||o.mid):''};
+/* Corpo: preço estimado do frasco (R$), quantos meses dura e exemplos, no mesmo padrão do HAIRT (29/11). Preços são estimativas. */
+const BODYT={hidr:{econ:[30,1.5,['Nivea Milk Hidratação Profunda']],mid:[90,2,['Cetaphil Loção Hidratante']],prem:[120,2,['CeraVe Loção Hidratante']]},
+  hidrSf:{econ:[90,2,['Cetaphil Loção Hidratante']],mid:[90,2,['Cetaphil Loção Hidratante']],prem:[120,2,['CeraVe Loção Hidratante']]},
+  denso:{econ:[25,1,['Nivea Creme']],mid:[130,2.5,['CeraVe Creme Hidratante']],prem:[130,2.5,['CeraVe Creme Hidratante']]},
+  densoSf:{econ:[130,2.5,['CeraVe Creme Hidratante']],mid:[130,2.5,['CeraVe Creme Hidratante']],prem:[130,2.5,['CeraVe Creme Hidratante']]},
+  fps:{econ:[45,1.5,['Sundown Praia e Piscina FPS 50']],mid:[60,1.5,['Nivea Sun Protect & Hidrata FPS 50']],prem:[60,1.5,['Nivea Sun Protect & Hidrata FPS 50']]},
+  esf:{econ:[25,3,[]],mid:[50,3,[]],prem:[90,3,[]]}};
+const bodyEx=k=>{const o=BODYT[k];const t=o&&(o[S.tier]||o.mid);return t&&t[2][0]||''};
+const bodyT=k=>{const o=BODYT[k];return o&&(o[S.tier]||o.mid)||null};
 /* indicados de cabelo (análise do cabelo) e do corpo (quiz do corpo) também entram na prateleira (29/11) */
 const SH_IND=['analise','cabelo','corpo'];
 function shIndExtra(){const L=[];
   try{if(S.hres&&S.hres.tipo){const mk=S.hres.marcas||{};hairPlan(S.hres).produtos.forEach(x=>{const n=((mk[x.k]||{})[S.tier])||hairEx(x)||x.passo;if(n)L.push({k:'h:'+x.k,n,tp:x.passo,cat:'cabelo',src:'cabelo',d:S.hres.d||hoje()})})}}catch(e){}
   try{if(typeof bqDone==='function'&&bqDone()){const q=S.bq||{},T=bqTips().map(t=>t[0]),sf=(q.fragr==='sim'||q.pele==='sens')?' sem fragrância':'',d=S.bqD||(S.bqD=hoje());
     const den=T.includes('Hidratante mais denso');
-    L.push({k:'c:hidr',n:bodyEx(den?(sf?'densoSf':'denso'):sf?'hidrSf':'hidr')||((den?'Hidratante corporal denso':'Hidratante corporal')+sf),tp:den?'Hidratante corporal denso'+sf:'Hidratante corporal'+sf,cat:'corpo',src:'corpo',d});
-    if(T.includes('Protetor solar no corpo'))L.push({k:'c:fps',n:bodyEx('fps')||'Protetor solar corporal',tp:'Protetor solar corporal',cat:'corpo',src:'corpo',d});
-    if(T.includes('Esfoliação suave'))L.push({k:'c:esf',n:'Esfoliante corporal suave',tp:'Esfoliante corporal',cat:'corpo',src:'corpo',d})}}catch(e){}
+    const bk=den?(sf?'densoSf':'denso'):sf?'hidrSf':'hidr';
+    L.push({k:'c:hidr',bk,n:bodyEx(bk)||((den?'Hidratante corporal denso':'Hidratante corporal')+sf),tp:den?'Hidratante corporal denso'+sf:'Hidratante corporal'+sf,cat:'corpo',src:'corpo',d});
+    if(T.includes('Protetor solar no corpo'))L.push({k:'c:fps',bk:'fps',n:bodyEx('fps')||'Protetor solar corporal',tp:'Protetor solar corporal',cat:'corpo',src:'corpo',d});
+    if(T.includes('Esfoliação suave'))L.push({k:'c:esf',bk:'esf',n:'Esfoliante corporal suave',tp:'Esfoliante corporal',cat:'corpo',src:'corpo',d})}}catch(e){}
   return L}
 function shIndKey(){if(!S.result&&!S.hres&&!S.bq)return '';try{ajustaRot()}catch(e){}let ks=[];try{ks=S.result?routineKeys().filter(k=>P[k]):[]}catch(e){}return ((S.result&&S.result.d)||'')+'|'+ks.join(',')+'|'+shIndExtra().map(x=>x.k+'='+x.n).join(',')}
 function shIndica(){if(!Array.isArray(S.shelf))return 0;let n=0;
@@ -3446,20 +3450,21 @@ function pkDetX(key){const TN={econ:'Mais em conta',mid:'Equilíbrio',prem:'Prem
     <div class="pf-ft">${shB}<button class="btn ghost" data-hrot="${x.k}" style="margin-top:6px">${ic(hInRot(x.k)?'check':'routine',18)}${hInRot(x.k)?'Na rotina do cabelo':'Pôr na rotina do cabelo'}</button></div></div>`}
   if(!it)return '';const TP=Object.fromEntries(bqTips()),k=key.slice(2),por={hidr:TP['Hidratante mais denso']||TP['Hidratar depois do banho'],fps:TP['Protetor solar no corpo'],esf:TP['Esfoliação suave']}[k]||'',
     how={hidr:'Logo depois do banho, com a pele ainda levemente úmida, em todo o corpo.',fps:'Nas áreas expostas, 15 minutos antes do sol; reaplique a cada 2 horas e depois de suar ou entrar na água.',esf:'Uma vez por semana, no banho, com movimentos leves; depois hidrate.'}[k]||'',
-    bk=k==='hidr'?(/denso/i.test(it.tp)?(/fragr/i.test(it.tp)?'densoSf':'denso'):/fragr/i.test(it.tp)?'hidrSf':'hidr'):k,B=BODY_EX[bk];
-  const exs=B?(()=>{const seen=new Set(),U=TIERS.filter(([t])=>{if(seen.has(B[t]))return false;seen.add(B[t]);return true});return U.map(([t])=>`<div class="dx-t${B[t]===B[S.tier]?' on':''}"><small>${U.length===1?'Para todas as faixas de preço':TN[t]}</small><b>${esc(B[t])}</b></div>`).join('')})():'';
+    bk=it.bk||(k==='hidr'?(/denso/i.test(it.tp)?(/fragr/i.test(it.tp)?'densoSf':'denso'):/fragr/i.test(it.tp)?'hidrSf':'hidr'):k),BT=BODYT[bk]||{},cur=BT[S.tier];
+  const exs=TIERS.map(([t])=>{const L=(BT[t]&&BT[t][2])||[];return L.length?`<div class="dx-t${t===S.tier?' on':''}"><small>${TN[t]}${BT[t]?' · ~'+brl(BT[t][0]):''}</small><b>${L.map(esc).join(' · ')}</b></div>`:''}).join('');
   return `<div class="stack pk pl-in">${back}
     <div class="pk-dh"><span class="pk-im big">${gimg(gStepOf({cat:'corpo',tp:it.tp,n:it.tp}),key,96)}</span><div><span class="pl-chip">Corpo</span><h2>${esc(it.tp)}</h2><p class="small muted">Pelas suas respostas do quiz do corpo</p></div></div>
+    ${cur?`<div class="pk-pr"><b>~${brl(cur[0])}</b><span>${ic('clock',14)} Dura ~${String(cur[1]).replace('.',',')} ${cur[1]===1?'mês':'meses'}</span></div>`:''}
     ${por?`<div class="ir"><span class="ib">${ic('heart',16)}</span><div><b>Por que para você</b>${esc(por)}</div></div>`:''}
     ${how?`<div class="ir"><span class="ib">${ic('routine',16)}</span><div><b>Como usar</b>${esc(how)}</div></div>`:''}
-    ${exs?`<div class="pl-card dx-ex"><b>Exemplos</b>${exs}<small class="muted">Marcas são sugestões. Qualquer produto com a mesma proposta serve.</small></div>`:''}
+    ${exs?`<div class="pl-card dx-ex"><b>Exemplos</b>${exs}<small class="muted">Marcas são sugestões; preços, estimativas. Qualquer produto com a mesma proposta serve.</small></div>`:''}
     <div class="pf-ft">${shB}</div></div>`}
 /* Indicados por área (29/11): Rosto, Cabelo e Corpo no mesmo lugar */
 const pkAreas=()=>{const ar=S.pkArea||'rosto';return `<div class="ix-ar" role="group" aria-label="Área">${[['rosto','face','Rosto'],['cabelo','hair','Cabelo'],['corpo','drop','Corpo']].map(([k,i_,l])=>`<button data-pk="area|${k}" aria-pressed="${ar===k}">${ic(i_,16)}${l}</button>`).join('')}</div>`};
 function pkListArea(ar){const TL={econ:'Mais em conta',mid:'Equilíbrio',prem:'Premium'},tg=`<div class="ix-tg" role="group" aria-label="Quanto quer gastar">${TIERS.map(([k])=>`<button data-tier="${k}" aria-pressed="${S.tier===k}">${TL[k]}</button>`).join('')}</div>`;
   const head=(t,s)=>`<div class="stack pk pl-in">${pkHead('Produtos indicados',s)}${pkAreas()}`;
   const tem=k=>S.shelf.find(i=>i.k===k&&stOf(i)==='tenho');
-  const card=(n,o)=>`<${o.pk?`button data-pk="${o.pk}"`:o.go?`button data-go="${o.go}"`:'div'} class="ix-c"><span class="ix-n">${n}</span><span class="ix-im">${o.img}</span><span class="ix-tx"><em>${esc(o.cat)}</em><b>${esc(o.t)}</b><small>${esc(o.por)}</small>${o.ex?`<i>Ex.: ${esc(o.ex)}${o.pr?' · '+brl(o.pr):''}</i>`:''}</span>${o.tem?`<u class="ix-ok">${ic('check',12)}Tenho</u>`:''}${o.go||o.pk?ic('chev',16):''}</${o.go||o.pk?'button':'div'}>`;
+  const card=(n,o)=>`<${o.pk?`button data-pk="${o.pk}"`:o.go?`button data-go="${o.go}"`:'div'} class="ix-c"><span class="ix-n">${n}</span><span class="ix-im">${o.img}</span><span class="ix-tx"><em>${esc(o.cat)}</em><b>${esc(o.t)}</b><small>${esc(o.por)}</small>${o.ex?`<i>Ex.: ${esc(o.ex)}${o.pr?' · '+brl(o.pr):''}</i>`:o.pr?`<i>Cerca de ${brl(o.pr)}</i>`:''}</span>${o.tem?`<u class="ix-ok">${ic('check',12)}Tenho</u>`:''}${o.go||o.pk?ic('chev',16):''}</${o.go||o.pk?'button':'div'}>`;
   if(ar==='cabelo'){if(!(S.hres&&S.hres.tipo))return head('','Para o seu cabelo.')+`<div class="pl-card ix-vz"><span class="tile">${ic('hair',26)}</span><h3>Primeiro, a análise do cabelo</h3><p class="small muted">Com uma foto do cabelo, a Pellie monta os produtos e o cronograma para o seu tipo de fio.</p><button class="btn" data-go="cabelo">${ic('hair',18)}Analisar meu cabelo</button></div></div>`;
     const L=hairPlan(S.hres).produtos,mens=L.reduce((a,x)=>{const t=(HAIRT[x.k]||{})[S.tier];return a+(t?t[0]/t[1]:0)},0);
     return head('',`Escolhidos para o seu cabelo ${esc(String(S.hres.tipo).toLowerCase())}.`)+`<div class="ix-h"><div class="ix-ht"><small>Seu cuidado capilar</small><b>${L.length} produtos</b><span>cerca de <strong>${brl(Math.round(mens))}</strong> por mês</span></div>${tg}</div>
@@ -3467,9 +3472,10 @@ function pkListArea(ar){const TL={econ:'Mais em conta',mid:'Equilíbrio',prem:'P
       <p class="note">Marcas são exemplos e os preços, estimativas. ${S.shelf.some(i=>i.src==='cabelo')?'Eles já estão na sua prateleira.':''}</p></div>`}
   if(!(typeof bqDone==='function'&&bqDone()))return head('','Para a pele do seu corpo.')+`<div class="pl-card ix-vz"><span class="tile">${ic('drop',26)}</span><h3>Primeiro, o quiz do corpo</h3><p class="small muted">Algumas perguntas rápidas sobre a pele do corpo e a Pellie indica o que usar.</p><button class="btn" data-act="bq-redo">${ic('drop',18)}Responder o quiz</button></div></div>`;
   const X=shIndExtra().filter(x=>x.src==='corpo'),TP=Object.fromEntries(bqTips()),POR={'c:hidr':TP['Hidratante mais denso']||TP['Hidratar depois do banho']||'',' c:fps':'','c:fps':TP['Protetor solar no corpo']||'','c:esf':TP['Esfoliação suave']||''};
-  return head('','Escolhidos pelas suas respostas do quiz do corpo.')+`<div class="ix-h"><div class="ix-ht"><small>Seu cuidado do corpo</small><b>${X.length} ${X.length===1?'produto':'produtos'}</b><span>a partir do seu quiz</span></div>${tg}</div>
-    <section class="ix-b">${X.map((x,j)=>card(j+1,{img:gimg(gStepOf({cat:'corpo',tp:x.tp,n:x.tp}),x.k,54),cat:'Corpo',t:x.tp,por:POR[x.k]||'',ex:x.n!==x.tp?x.n:'',tem:!!tem(x.k),pk:'detx|'+x.k})).join('')}</section>
-    <p class="note">Marcas são exemplos. Qualquer produto com a mesma proposta serve. ${S.shelf.some(i=>i.src==='corpo')?'Eles já estão na sua prateleira.':''}</p></div>`}
+  const mensC=X.reduce((a,x)=>{const t=bodyT(x.bk);return a+(t?t[0]/t[1]:0)},0);
+  return head('','Escolhidos pelas suas respostas do quiz do corpo.')+`<div class="ix-h"><div class="ix-ht"><small>Seu cuidado do corpo</small><b>${X.length} ${X.length===1?'produto':'produtos'}</b><span>cerca de <strong>${brl(Math.round(mensC))}</strong> por mês</span></div>${tg}</div>
+    <section class="ix-b">${X.map((x,j)=>{const t=bodyT(x.bk),ex=bodyEx(x.bk);return card(j+1,{img:gimg(gStepOf({cat:'corpo',tp:x.tp,n:x.tp}),x.k,54),cat:'Corpo',t:x.tp,por:POR[x.k]||'',ex:ex||'',pr:t?t[0]:0,tem:!!tem(x.k),pk:'detx|'+x.k})}).join('')}</section>
+    <p class="note">Marcas são exemplos e os preços, estimativas. Qualquer produto com a mesma proposta serve. ${S.shelf.some(i=>i.src==='corpo')?'Eles já estão na sua prateleira.':''}</p></div>`}
 function pkList(){
   const ar=S.pkArea||'rosto';if(ar!=='rosto')return pkListArea(ar);
   const ks=routineKeys(),R_k=getR(),mensal=ks.reduce((s,k)=>s+mes(k),0),tp=S.result?String(S.result.tipo).toLowerCase():'',TL={econ:'Mais em conta',mid:'Equilíbrio',prem:'Premium'};
