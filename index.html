@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795911192";</script>
+<script>window.MM_VER="1795938964";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1674,6 +1674,22 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .pfg-dc{list-style:none;margin:6px 0 14px;padding:0;display:grid;gap:8px}.pfg-dc li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#6B4A36}.pfg-dc li svg{flex:none;color:#B07A55;margin-top:1px}.pfg-dc b{color:#4A2A1E}
 .pfg-dc li.hi{background:#F7EDE5;border-radius:12px;padding:8px 10px;margin:0 -4px}.pfg-dc li.hi svg{color:#A0522D}
 .entry.pf-he{grid-template-columns:62px 1fr auto}.entry.pf-he>svg{color:#B89A88}
+/* resultado do scan (29/11): nota e foto lado a lado, ações logo abaixo */
+.pf-sc2{text-align:left;gap:14px}
+.pf-hero{display:flex;align-items:center;gap:16px;background:#FFFCF9;border-radius:24px;padding:14px;box-shadow:0 10px 26px rgba(150,100,70,.1)}
+.pf-sc2 .pf-circ{--cs:116px;padding:8px}
+.pf-hr{display:grid;justify-items:start;gap:6px;min-width:0}
+.pf-sc2 .pf-big{font-size:68px;margin:0;justify-content:flex-start;line-height:.9}
+.pf-sc2 .pf-lab{font-size:15px;margin:0;font-weight:600;color:#6B4A36}
+.pf-sc2 .pf-badge{padding:6px 12px;font-size:14px;white-space:nowrap}
+.pf-s.pf-res{align-self:stretch;margin:0 2px;text-align:left;font-size:15px;line-height:1.45;text-wrap:pretty}
+.pf-act{display:grid;gap:10px;width:100%}
+.pf-act>.btn,.pf-act .pf-shb{width:100%;margin:0}
+.pf-act>.btn.obc{display:flex;justify-content:center;align-items:center;gap:6px}
+.pf-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-row2 .pf-shb{font-size:15px;padding-left:8px;padding-right:8px;display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap}
+.pf-lk{display:grid;justify-items:center;gap:6px;margin-top:2px}
+.pf-lk .pf-det{width:100%}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -3707,12 +3723,14 @@ function pfView(){const f=S.pf,nome=S.nome?esc(S.nome):'';const ph=f.photo?`<img
       ${i.texto_lido.length?`<details class="pf-det"><summary>O que lemos na embalagem</summary><div class="pf-chips sm">${i.texto_lido.map(t=>`<span>${esc(t)}</span>`).join('')}</div><small>${i.lista_lida?`Lista de ingredientes lida: ${i.ingredientes_lidos.length} itens.`:'A lista de ingredientes não apareceu na foto.'}</small></details>`:''}
       <div class="pf-ft"><button class="btn obc" data-act="pf-ok" ${duv&&!opts.length?'disabled':''}>Confirmar produto</button><button class="back" data-act="pf-retake" style="padding:10px;color:var(--muted)">${duv?'Não é nenhum desses: tirar outra foto':'Tirar outra foto'}</button></div></div>`}
   else if(f.st==='score'){const sc=f.sc,C=PF_CLS[sc.cls],ent=!f.scVisto;f.scVisto=true;
-    b=`<div class="pf-body${ent?' pf-in':''}" style="text-align:center"><div class="pf-big ind ${C[2]}" data-k="${esc(f.odoK||(f.odoK='pf'+Date.now()))}" data-dl="300">${odo(sc.v)}</div><b class="pf-lab">Compatibilidade com ${AX[f.area||'pele'].com}</b>
-      <div class="pf-circ ${C[2]}">${ph}</div>
-      <span class="pf-badge ${C[2]}">${ic(sc.cls==='boa'?'checkc':sc.cls==='mod'?'alert':'xc',18)}${C[0]}</span><p class="pf-s" style="margin:0">${esc(f.cmp.resumo)}</p>${f.auto&&!f.parcial?`<button class="pf-naoe" data-act="pf-naoe">Não é esse produto?</button>`:''}
+    const shB=pfShelf(false),cmB=pfCmpBtn(),dupla=shB&&cmB&&!/pf-shok/.test(shB);
+    b=`<div class="pf-body pf-sc2${ent?' pf-in':''}">
+      <div class="pf-hero"><div class="pf-circ ${C[2]}">${ph}</div><div class="pf-hr"><div class="pf-big ind ${C[2]}" data-k="${esc(f.odoK||(f.odoK='pf'+Date.now()))}" data-dl="300">${odo(sc.v)}</div><b class="pf-lab">compatível com ${AX[f.area||'pele'].com}</b><span class="pf-badge ${C[2]}">${ic(sc.cls==='boa'?'checkc':sc.cls==='mod'?'alert':'xc',16)}${(t=>t.charAt(0).toUpperCase()+t.slice(1))(String(C[0]).replace(/^compatibilidade\s*/i,''))}</span></div></div>
+      <p class="pf-s pf-res">${esc(f.cmp.resumo)}</p>
+      ${f.parcial?`<p class="pf-wait" aria-live="polite"><i aria-hidden="true"></i>Detalhando ativos, rotina e alertas…</p>`:`<div class="pf-act"><button class="btn obc" data-act="pf-det">Ver análise completa${ic('chev',16)}</button>${dupla?`<div class="pf-row2">${shB.replace('Adicionar à minha prateleira','Guardar na prateleira')}${cmB.replace('Comparar com outro produto','Comparar')}</div>`:shB+cmB}</div>`}
+      <div class="pf-lk">${f.auto&&!f.parcial?`<button class="pf-naoe" data-act="pf-naoe">Não é esse produto?</button>`:''}
       <details class="pf-det"><summary>Como calculamos</summary><ul class="pf-crit">${sc.parts.map(p=>`<li><span><b>${p.lab}</b>${p.mot?`<small>${esc(p.mot)}</small>`:''}</span><em>${p.pts}/${p.max}</em></li>`).join('')}${sc.pen?`<li><span><b>Ingredientes que você evita</b><small>${esc(f.cmp.evitar_encontrados.join(', '))}</small></span><em>-${sc.pen}</em></li>`:''}</ul>
-        <small>${sc.teto?'Sem a lista de ingredientes na foto, a nota fica limitada a 80%. ':''}Os pontos de cada critério vêm da avaliação da IA sobre o que foi lido no rótulo e o seu perfil. É uma estimativa, não um teste clínico.</small></details>
-      ${f.parcial?`<p class="pf-wait" aria-live="polite"><i aria-hidden="true"></i>Detalhando ativos, rotina e alertas…</p>`:`<div class="pf-ft"><button class="btn obc" data-act="pf-det">Ver análise completa</button>${pfShelf(false)}${pfCmpBtn()}</div>`}</div>`}
+        <small>${sc.teto?'Sem a lista de ingredientes na foto, a nota fica limitada a 80%. ':''}Os pontos de cada critério vêm da avaliação da IA sobre o que foi lido no rótulo e o seu perfil. É uma estimativa, não um teste clínico.</small></details></div></div>`}
   else if(f.st==='det'){const sc=f.sc,C=PF_CLS[sc.cls],c=f.cmp,ro=c.rotina,per={manha:'Manhã',noite:'Noite',ambos:'Manhã e noite'}[ro.periodo];const naP=S.shelf.some(x=>x.n===(S.prodResult&&S.prodResult.produto));
     b=`<div class="pf-body pf-in pf-scroll"><div class="pf-top"><div class="pf-thumb">${ph}</div><div class="pf-ti"><b>${esc(f.nome)}</b>${f.marca?`<small>${esc(f.marca)}</small>`:''}<span class="pf-chips sm"><span>${esc(f.idr.categoria)}</span></span></div><div class="pf-mini ${C[2]}"><b>${sc.v}%</b><small>compatível</small></div></div>
       <div class="pf-rec ${C[2]}">${ic(sc.cls==='boa'?'checkc':sc.cls==='mod'?'alert':'xc',20)}<div><b>${C[1]}</b><p>${esc(c.resumo)}</p></div></div>
