@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795943230";</script>
+<script>window.MM_VER="1795944119";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1708,6 +1708,7 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .ev2-h{display:grid;justify-items:center;text-align:center;gap:2px;background:#FFFCF9;border-radius:22px;padding:16px;box-shadow:0 10px 24px rgba(150,100,70,.1)}.ev2-h small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A5745A}.ev2-h b{font-size:18px;color:#4A2A1E}.ev2-h strong{font-family:var(--f-display,Georgia,serif);font-size:56px;line-height:1;color:#B9472C;display:flex;align-items:baseline;gap:6px}.ev2-h.ok strong{color:#3F7A55}.ev2-h strong em{font-style:normal;font-family:inherit;font-size:16px;color:#7C5A4B}.ev2-h span{font-size:14px;color:#7C5A4B}
 /* barra de abas sempre por cima do conteúdo (a prateleira do Seu cantinho passava na frente) 29/11 */
 body>nav{z-index:20}
+.hj-rcg{position:relative;z-index:2;display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;border:0;border-radius:14px;background:rgba(255,252,249,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:9px 12px;font:inherit;font-size:14px;color:#6B4A36;text-align:left;cursor:pointer}.hj-rcg>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hj-rcg b{color:#4A2A1E}.hj-rcg>svg:first-child{color:#A76F5C;flex:none}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -2373,13 +2374,25 @@ const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maxim
 const mes=k=>{const [p,m]=P[k].t[S.tier];return p/m};
 const custoTier=t=>Math.round(routineKeys().reduce((a,x)=>{const [p,m]=P[x].t[t];return a+p/m},0));
 /* Produtos indicados pela análise de pele entram sozinhos na prateleira (28/11, pedido do Lucas). Ficam como "Quero comprar" com a origem; a pessoa marca "Tenho" quando tiver. */
+/* Exemplo de marca para os indicados de cabelo e corpo (29/11). Só quando o exemplo combina com o tipo pedido no plano;
+   para shampoo de caspa, raiz oleosa ou antirresíduo usa o nome do tipo, para não indicar o produto errado. */
+function hairEx(x){const T=HAIRT[x.k];if(!T)return '';const b=String(x.busca||'').toLowerCase();
+  if((x.k==='shampoo'||x.k==='cond')&&/caspa|antirres|limpeza profunda|raiz oleosa|oleosa/.test(b))return /caspa/.test(b)?'Shampoo anticaspa':/antirres|limpeza profunda/.test(b)?'Shampoo antirresíduo':x.k==='shampoo'?'Shampoo para raiz oleosa':'';
+  const ord=[S.tier||'mid','mid','econ','prem'];for(const t of ord){const L=T[t]&&T[t][2];if(L&&L.length){const tp=String(x.passo||'').split(' ')[0];return (tp&&!new RegExp(tp,'i').test(L[0])?tp+' ':'')+L[0]}}return ''}
+const BODY_EX={hidr:{econ:'Nivea Milk Hidratação Profunda',mid:'Cetaphil Loção Hidratante',prem:'CeraVe Loção Hidratante'},
+  hidrSf:{econ:'Cetaphil Loção Hidratante',mid:'Cetaphil Loção Hidratante',prem:'CeraVe Loção Hidratante'},
+  denso:{econ:'Nivea Creme',mid:'CeraVe Creme Hidratante',prem:'CeraVe Creme Hidratante'},
+  densoSf:{econ:'CeraVe Creme Hidratante',mid:'CeraVe Creme Hidratante',prem:'CeraVe Creme Hidratante'},
+  fps:{econ:'Sundown Praia e Piscina FPS 50',mid:'Nivea Sun Protect & Hidrata FPS 50',prem:'Nivea Sun Protect & Hidrata FPS 50'}};
+const bodyEx=k=>{const o=BODY_EX[k];return o?(o[S.tier]||o.mid):''};
 /* indicados de cabelo (análise do cabelo) e do corpo (quiz do corpo) também entram na prateleira (29/11) */
 const SH_IND=['analise','cabelo','corpo'];
 function shIndExtra(){const L=[];
-  try{if(S.hres&&S.hres.tipo){const mk=S.hres.marcas||{};hairPlan(S.hres).produtos.forEach(x=>{const n=((mk[x.k]||{})[S.tier])||x.passo;if(n)L.push({k:'h:'+x.k,n,tp:x.passo,cat:'cabelo',src:'cabelo',d:S.hres.d||hoje()})})}}catch(e){}
+  try{if(S.hres&&S.hres.tipo){const mk=S.hres.marcas||{};hairPlan(S.hres).produtos.forEach(x=>{const n=((mk[x.k]||{})[S.tier])||hairEx(x)||x.passo;if(n)L.push({k:'h:'+x.k,n,tp:x.passo,cat:'cabelo',src:'cabelo',d:S.hres.d||hoje()})})}}catch(e){}
   try{if(typeof bqDone==='function'&&bqDone()){const q=S.bq||{},T=bqTips().map(t=>t[0]),sf=(q.fragr==='sim'||q.pele==='sens')?' sem fragrância':'',d=S.bqD||(S.bqD=hoje());
-    L.push({k:'c:hidr',n:(T.includes('Hidratante mais denso')?'Hidratante corporal denso':'Hidratante corporal')+sf,tp:'Hidratante corporal',cat:'corpo',src:'corpo',d});
-    if(T.includes('Protetor solar no corpo'))L.push({k:'c:fps',n:'Protetor solar corporal',tp:'Protetor solar corporal',cat:'corpo',src:'corpo',d});
+    const den=T.includes('Hidratante mais denso');
+    L.push({k:'c:hidr',n:bodyEx(den?(sf?'densoSf':'denso'):sf?'hidrSf':'hidr')||((den?'Hidratante corporal denso':'Hidratante corporal')+sf),tp:den?'Hidratante corporal denso'+sf:'Hidratante corporal'+sf,cat:'corpo',src:'corpo',d});
+    if(T.includes('Protetor solar no corpo'))L.push({k:'c:fps',n:bodyEx('fps')||'Protetor solar corporal',tp:'Protetor solar corporal',cat:'corpo',src:'corpo',d});
     if(T.includes('Esfoliação suave'))L.push({k:'c:esf',n:'Esfoliante corporal suave',tp:'Esfoliante corporal',cat:'corpo',src:'corpo',d})}}catch(e){}
   return L}
 function shIndKey(){if(!S.result&&!S.hres&&!S.bq)return '';try{ajustaRot()}catch(e){}let ks=[];try{ks=S.result?routineKeys().filter(k=>P[k]):[]}catch(e){}return ((S.result&&S.result.d)||'')+'|'+ks.join(',')+'|'+shIndExtra().map(x=>x.k+'='+x.n).join(',')}
@@ -4067,6 +4080,9 @@ function viewHoje(){
   const hjx=(k,t,sub,body)=>{const o=!!(S.hjo&&S.hjo[k]);return `<section class="hj-x${o?' open':''}"><button class="hj-xh" data-act="hjx|${k}" aria-expanded="${o}"><span><b>${t}</b><small>${sub}</small></span>${ic('chev',18)}</button>${o?`<div class="hj-xb">${body}</div>`:''}</section>`};
   const cgA=(S.cg&&typeof cgAtual==='function')?cgAtual():null;
   const cgC=cgA?`<button class="hj-ck" data-cg="open|crono"><span class="hj-cki">${ic(CGT[cgA.t].i,26)}</span><span class="hj-ckt"><b>Cuidado capilar: ${CGT[cgA.t].n}</b><small>${cgQuando(cgA.dias)} · Semana ${cgA.sem} do seu cronograma</small></span>${ic('chev',18)}</button>`:'';
+  /* 29/11: o cuidado do cabelo entra como uma linha dentro do cartão do ritual (Hoje cabe numa tela) */
+  const cgL=cgA?`<button class="hj-rcg" data-cg="open|crono">${ic(CGT[cgA.t].i,16)}<span><b>Cabelo: ${CGT[cgA.t].n}</b> · ${cgQuando(cgA.dias).toLowerCase()}</span>${ic('chev',14)}</button>`:'';
+  let cgDentro=false;if(cgL&&typeof rit==='string'&&/<\/section>$/.test(rit)){rit=rit.replace(/<\/section>$/,cgL+'</section>');cgDentro=true}
   const hojeReg=S.diary.some(e=>e.d===hoje());
   const check=temRot?`<button class="hj-sk" data-go="cuidados">${(()=>{const r=S.result;if(!r)return `<span class="hj-skf" aria-hidden="true"><span class="hj-rg" style="--p:0"><b>—</b></span><small>Sem análise</small></span>`;const x=PL_IND.map(q=>({q,a:plAt(+r[q[0]]||0,q[3])})).sort((p,q)=>q.a-p.a)[0],v=Math.round(+r[x.q[0]]||0),c=plCls(x.a);return `<span class="hj-skf" aria-hidden="true"><span class="hj-rg ${c}" style="--p:${v}"><b>${v}%</b></span></span>`})()}${(()=>{const r=S.result,x=r?PL_IND.map(q=>({q,a:plAt(+r[q[0]]||0,q[3])})).sort((p,q)=>q.a-p.a)[0]:null,TK={oleo:'Niacinamida',poros:'Niacinamida',manchas:'Protetor solar',linhas:'Retinoide',hid:'Ácido hialurônico',verm:'Barreira da pele'},tip=(x&&TIPS.find(t=>t[0]===TK[x.q[0]]))||tipHoje(),RX={'Niacinamida':/niacin/,'Protetor solar':/protetor|fps|spf|sunscreen|solar/,'Retinoide':/retin/,'Ácido hialurônico':/hialur|hyalur/,'Barreira da pele':/ceramid|cica|centella|panthenol|pantenol/}[tip[0]],txt=i=>{const sn=cgSnap(i),d=sn&&sn.idr,c=sn&&sn.cmp;return cgNorm([i.n,i.tp,...((d&&d.ingredientes_lidos)||[]),...((d&&d.ativos_declarados)||[]),...((c&&c.ativos)||[]).map(a=>a&&a.nome)].join(' '))},tem=RX&&temP().find(i=>i.v!=='evitar'&&RX.test(txt(i))),qd=tem&&(inRot(tem,'m')?'de manhã':inRot(tem,'n')?'à noite':'');
     return `<span class="hj-skt"><b>${x?'Foco em '+x.q[1].toLowerCase():'Sua pele hoje'}</b><small><b>${esc(tip[0])}:</b> ${esc(tip[1].split('. ')[0].replace(/\.$/,''))}.</small>${tem?`<span class="hj-skr">${ic('tag',13)}Você tem: ${esc(tem.n)}${qd?', use '+qd:''}</span>`:''}</span>`})()}</button>`:'';
@@ -4086,7 +4102,7 @@ function viewHoje(){
   <div class="hj-gr2"><i class="hj-pet" aria-hidden="true"></i><h1>${hi}, ${esc(S.nome)} <span>${ic('heart',22)}</span></h1><p>${st>1?`${st} dias seguidos cuidando de você.`:'Seu momento começa aqui.'}</p><button class="sos-chip sm" data-go="sos" aria-label="Pellie SOS: espinha ou irritação">${ic('spot',16)}SOS</button></div>
   ${rit}
   ${retroCard()}
-  ${cgC}
+  ${cgDentro?'':cgC}
   ${avisos}
   ${temRot?hjPerc()+hjCant():''}
   ${temRot?'':dicaCard()}
