@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795944634";</script>
+<script>window.MM_VER="1795945736";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1712,6 +1712,8 @@ body>nav{z-index:20}
 .ix-ar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ix-ar button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #EBD8CB;background:#FFFCF9;color:#6B4A36;font:inherit;font-size:14px;font-weight:700;border-radius:99px;padding:9px 6px;cursor:pointer}.ix-ar button[aria-pressed=true]{background:#F3E4D8;border-color:#C9A58C;color:#4A2A1E}
 .ix-vz{display:grid;justify-items:center;text-align:center;gap:8px;padding:24px 18px}.ix-vz .tile{width:56px;height:56px;border-radius:18px}
 div.ix-c{cursor:default}
+.pk .pf-ft{margin-top:4px}
+.dx-ex{display:grid;gap:8px}.dx-t{display:grid;gap:2px;padding:8px 10px;border-radius:12px;background:#FBF4EC}.dx-t.on{background:#F3E4D8}.dx-t small{font-size:12px;font-weight:700;color:#A5745A;letter-spacing:.04em}.dx-t b{font-size:14px;color:#4A2A1E;font-weight:600}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -3427,21 +3429,46 @@ function pkHome(){
   ${soon?`<button class="alertc" data-psub="shelf">${ic('alert',22)}<span><b>${soon===1?'1 produto vence':soon+' produtos vencem'} em breve</b><span class="small muted" style="display:block">Veja a sua prateleira</span></span></button>`:''}
   </div>`}
 /* Indicados (28/11, redesenho 3S): a rotina em dois blocos (manhã e noite), um passo por cartão, o porquê em uma linha e o custo como resumo. */
+/* Detalhe dos indicados de cabelo e corpo (29/11) */
+function pkXItem(key){return shIndExtra().find(x=>x.k===key)||null}
+function pkDetX(key){const TN={econ:'Mais em conta',mid:'Equilíbrio',prem:'Premium'},back=plBack('Detalhes').replace('data-pv=""','data-pk="back"');
+  const it=pkXItem(key),naP=it&&S.shelf.find(i=>i.k===key||i.n===it.n),est=naP?stOf(naP):'';
+  const shB=naP?`<div class="pf-shok">${ic('checkc',18)}<span>${est==='tenho'?'Você tem este produto':'Está na sua prateleira'}</span><button class="chip" data-psub="shelf">Ver prateleira</button></div>`:`<button class="btn ghost pf-shb" data-pk="shx|${key}">${ic('tag',18)}Guardar na prateleira</button>`;
+  if(key.startsWith('h:')){if(!S.hres)return '';const x=hairPlan(S.hres).produtos.find(z=>'h:'+z.k===key);if(!x)return '';const T=HAIRT[x.k]||{},cur=T[S.tier],how=(HHOW[x.k]||[])[1]||'';
+    const exs=TIERS.map(([t])=>{const L=(T[t]&&T[t][2])||[];return L.length?`<div class="dx-t${t===S.tier?' on':''}"><small>${TN[t]}${T[t]?' · ~'+brl(T[t][0]):''}</small><b>${L.map(esc).join(' · ')}</b></div>`:''}).join('');
+    return `<div class="stack pk pl-in">${back}
+    <div class="pk-dh"><span class="pk-im big">${gimg(gStepOf({cat:'cabelo',tp:x.passo,n:x.passo}),key,96)}</span><div><span class="pl-chip">Cabelo</span><h2>${esc(x.passo)}</h2><p class="small muted">Para o seu cabelo ${esc(String(S.hres.tipo).toLowerCase())}</p></div></div>
+    ${cur?`<div class="pk-pr"><b>~${brl(cur[0])}</b><span>${ic('clock',14)} Dura ~${String(cur[1]).replace('.',',')} meses</span></div>`:''}
+    <div class="ir"><span class="ib">${ic('heart',16)}</span><div><b>Por que para você</b>${esc(x.por||'')}</div></div>
+    <div class="ir"><span class="ib">${ic('scan',16)}</span><div><b>O que procurar</b>${esc(x.busca||'')}</div></div>
+    ${how?`<div class="ir"><span class="ib">${ic('routine',16)}</span><div><b>Como usar</b>${esc(how)}</div></div>`:''}
+    ${exs?`<div class="pl-card dx-ex"><b>Exemplos</b>${exs}<small class="muted">Marcas são sugestões; preços, estimativas.</small></div>`:''}
+    <div class="pf-ft">${shB}<button class="btn ghost" data-hrot="${x.k}" style="margin-top:6px">${ic(hInRot(x.k)?'check':'routine',18)}${hInRot(x.k)?'Na rotina do cabelo':'Pôr na rotina do cabelo'}</button></div></div>`}
+  if(!it)return '';const TP=Object.fromEntries(bqTips()),k=key.slice(2),por={hidr:TP['Hidratante mais denso']||TP['Hidratar depois do banho'],fps:TP['Protetor solar no corpo'],esf:TP['Esfoliação suave']}[k]||'',
+    how={hidr:'Logo depois do banho, com a pele ainda levemente úmida, em todo o corpo.',fps:'Nas áreas expostas, 15 minutos antes do sol; reaplique a cada 2 horas e depois de suar ou entrar na água.',esf:'Uma vez por semana, no banho, com movimentos leves; depois hidrate.'}[k]||'',
+    bk=k==='hidr'?(/denso/i.test(it.tp)?(/fragr/i.test(it.tp)?'densoSf':'denso'):/fragr/i.test(it.tp)?'hidrSf':'hidr'):k,B=BODY_EX[bk];
+  const exs=B?(()=>{const seen=new Set(),U=TIERS.filter(([t])=>{if(seen.has(B[t]))return false;seen.add(B[t]);return true});return U.map(([t])=>`<div class="dx-t${B[t]===B[S.tier]?' on':''}"><small>${U.length===1?'Para todas as faixas de preço':TN[t]}</small><b>${esc(B[t])}</b></div>`).join('')})():'';
+  return `<div class="stack pk pl-in">${back}
+    <div class="pk-dh"><span class="pk-im big">${gimg(gStepOf({cat:'corpo',tp:it.tp,n:it.tp}),key,96)}</span><div><span class="pl-chip">Corpo</span><h2>${esc(it.tp)}</h2><p class="small muted">Pelas suas respostas do quiz do corpo</p></div></div>
+    ${por?`<div class="ir"><span class="ib">${ic('heart',16)}</span><div><b>Por que para você</b>${esc(por)}</div></div>`:''}
+    ${how?`<div class="ir"><span class="ib">${ic('routine',16)}</span><div><b>Como usar</b>${esc(how)}</div></div>`:''}
+    ${exs?`<div class="pl-card dx-ex"><b>Exemplos</b>${exs}<small class="muted">Marcas são sugestões. Qualquer produto com a mesma proposta serve.</small></div>`:''}
+    <div class="pf-ft">${shB}</div></div>`}
 /* Indicados por área (29/11): Rosto, Cabelo e Corpo no mesmo lugar */
 const pkAreas=()=>{const ar=S.pkArea||'rosto';return `<div class="ix-ar" role="group" aria-label="Área">${[['rosto','face','Rosto'],['cabelo','hair','Cabelo'],['corpo','drop','Corpo']].map(([k,i_,l])=>`<button data-pk="area|${k}" aria-pressed="${ar===k}">${ic(i_,16)}${l}</button>`).join('')}</div>`};
 function pkListArea(ar){const TL={econ:'Mais em conta',mid:'Equilíbrio',prem:'Premium'},tg=`<div class="ix-tg" role="group" aria-label="Quanto quer gastar">${TIERS.map(([k])=>`<button data-tier="${k}" aria-pressed="${S.tier===k}">${TL[k]}</button>`).join('')}</div>`;
   const head=(t,s)=>`<div class="stack pk pl-in">${pkHead('Produtos indicados',s)}${pkAreas()}`;
   const tem=k=>S.shelf.find(i=>i.k===k&&stOf(i)==='tenho');
-  const card=(n,o)=>`<${o.go?`button data-go="${o.go}"`:'div'} class="ix-c"><span class="ix-n">${n}</span><span class="ix-im">${o.img}</span><span class="ix-tx"><em>${esc(o.cat)}</em><b>${esc(o.t)}</b><small>${esc(o.por)}</small>${o.ex?`<i>Ex.: ${esc(o.ex)}${o.pr?' · '+brl(o.pr):''}</i>`:''}</span>${o.tem?`<u class="ix-ok">${ic('check',12)}Tenho</u>`:''}${o.go?ic('chev',16):''}</${o.go?'button':'div'}>`;
+  const card=(n,o)=>`<${o.pk?`button data-pk="${o.pk}"`:o.go?`button data-go="${o.go}"`:'div'} class="ix-c"><span class="ix-n">${n}</span><span class="ix-im">${o.img}</span><span class="ix-tx"><em>${esc(o.cat)}</em><b>${esc(o.t)}</b><small>${esc(o.por)}</small>${o.ex?`<i>Ex.: ${esc(o.ex)}${o.pr?' · '+brl(o.pr):''}</i>`:''}</span>${o.tem?`<u class="ix-ok">${ic('check',12)}Tenho</u>`:''}${o.go||o.pk?ic('chev',16):''}</${o.go||o.pk?'button':'div'}>`;
   if(ar==='cabelo'){if(!(S.hres&&S.hres.tipo))return head('','Para o seu cabelo.')+`<div class="pl-card ix-vz"><span class="tile">${ic('hair',26)}</span><h3>Primeiro, a análise do cabelo</h3><p class="small muted">Com uma foto do cabelo, a Pellie monta os produtos e o cronograma para o seu tipo de fio.</p><button class="btn" data-go="cabelo">${ic('hair',18)}Analisar meu cabelo</button></div></div>`;
     const L=hairPlan(S.hres).produtos,mens=L.reduce((a,x)=>{const t=(HAIRT[x.k]||{})[S.tier];return a+(t?t[0]/t[1]:0)},0);
     return head('',`Escolhidos para o seu cabelo ${esc(String(S.hres.tipo).toLowerCase())}.`)+`<div class="ix-h"><div class="ix-ht"><small>Seu cuidado capilar</small><b>${L.length} produtos</b><span>cerca de <strong>${brl(Math.round(mens))}</strong> por mês</span></div>${tg}</div>
-      <section class="ix-b">${L.map((x,j)=>{const t=(HAIRT[x.k]||{})[S.tier],ex=hairEx(x),nm=ex&&ex.toLowerCase().startsWith(String(x.passo).split(' ')[0].toLowerCase())?ex.slice(String(x.passo).split(' ')[0].length+1):ex;return card(j+1,{img:gimg(gStepOf({cat:'cabelo',tp:x.passo,n:x.passo}),'h:'+x.k,54),cat:'Cabelo',t:x.passo,por:x.por||x.busca,ex:nm,pr:t&&nm?t[0]:0,tem:!!tem('h:'+x.k),go:'cabelo'})}).join('')}</section>
+      <section class="ix-b">${L.map((x,j)=>{const t=(HAIRT[x.k]||{})[S.tier],ex=hairEx(x),nm=ex&&ex.toLowerCase().startsWith(String(x.passo).split(' ')[0].toLowerCase())?ex.slice(String(x.passo).split(' ')[0].length+1):ex;return card(j+1,{img:gimg(gStepOf({cat:'cabelo',tp:x.passo,n:x.passo}),'h:'+x.k,54),cat:'Cabelo',t:x.passo,por:x.por||x.busca,ex:nm,pr:t&&nm?t[0]:0,tem:!!tem('h:'+x.k),pk:'detx|h:'+x.k})}).join('')}</section>
       <p class="note">Marcas são exemplos e os preços, estimativas. ${S.shelf.some(i=>i.src==='cabelo')?'Eles já estão na sua prateleira.':''}</p></div>`}
   if(!(typeof bqDone==='function'&&bqDone()))return head('','Para a pele do seu corpo.')+`<div class="pl-card ix-vz"><span class="tile">${ic('drop',26)}</span><h3>Primeiro, o quiz do corpo</h3><p class="small muted">Algumas perguntas rápidas sobre a pele do corpo e a Pellie indica o que usar.</p><button class="btn" data-act="bq-redo">${ic('drop',18)}Responder o quiz</button></div></div>`;
   const X=shIndExtra().filter(x=>x.src==='corpo'),TP=Object.fromEntries(bqTips()),POR={'c:hidr':TP['Hidratante mais denso']||TP['Hidratar depois do banho']||'',' c:fps':'','c:fps':TP['Protetor solar no corpo']||'','c:esf':TP['Esfoliação suave']||''};
   return head('','Escolhidos pelas suas respostas do quiz do corpo.')+`<div class="ix-h"><div class="ix-ht"><small>Seu cuidado do corpo</small><b>${X.length} ${X.length===1?'produto':'produtos'}</b><span>a partir do seu quiz</span></div>${tg}</div>
-    <section class="ix-b">${X.map((x,j)=>card(j+1,{img:gimg(gStepOf({cat:'corpo',tp:x.tp,n:x.tp}),x.k,54),cat:'Corpo',t:x.tp,por:POR[x.k]||'',ex:x.n!==x.tp?x.n:'',tem:!!tem(x.k)})).join('')}</section>
+    <section class="ix-b">${X.map((x,j)=>card(j+1,{img:gimg(gStepOf({cat:'corpo',tp:x.tp,n:x.tp}),x.k,54),cat:'Corpo',t:x.tp,por:POR[x.k]||'',ex:x.n!==x.tp?x.n:'',tem:!!tem(x.k),pk:'detx|'+x.k})).join('')}</section>
     <p class="note">Marcas são exemplos. Qualquer produto com a mesma proposta serve. ${S.shelf.some(i=>i.src==='corpo')?'Eles já estão na sua prateleira.':''}</p></div>`}
 function pkList(){
   const ar=S.pkArea||'rosto';if(ar!=='rosto')return pkListArea(ar);
@@ -3515,16 +3542,19 @@ function viewProdutos(){
   <div class="card" style="text-align:center;display:grid;justify-items:center;gap:10px;padding:26px 18px"><span class="tile" style="width:56px;height:56px;border-radius:18px">${ic('face',28)}</span><h2>Primeiro, a análise da pele</h2>
   <p class="small muted">Os produtos e o custo do tratamento são escolhidos de acordo com a sua pele. Faça a análise para ver.</p>
   <button class="btn" data-go="pele|analise">${ic('face',18)}Analisar a minha pele</button></div></div>`;
+  if(S.pkDetX){const v=pkDetX(S.pkDetX);if(v)return v}
   if(S.pkDet&&P[S.pkDet])return pkDet(S.pkDet);
   return pkList();
 }
 function pkAct(v){const [a,n]=v.split('|');
   if(a==='rec'){S.prodSub='rec';S.pkList=true;S.pkDet=null}
   else if(a==='det'){S.pkDet=n;S.pkT='sobre'}
-  else if(a==='back'){S.pkDet=null}
+  else if(a==='back'){S.pkDet=null;S.pkDetX=null}
+  else if(a==='detx'){S.pkDetX=n}
+  else if(a==='shx'){const it=pkXItem(n);if(it&&!S.shelf.some(i=>i.k===it.k||i.n===it.n)){S.shelf.unshift({id:String(Date.now()),n:it.n,tp:it.tp,cat:it.cat,k:it.k,st:'quero',src:it.src,srcD:it.d,meses:12});toast('Guardado na prateleira')}}
   else if(a==='tab'){S.pkT=n}
   else if(a==='cf'){S.pkF=n}
-  else if(a==='area'){S.pkArea=n}
+  else if(a==='area'){S.pkArea=n;S.pkDetX=null}
   else if(a==='shf'){if(shEd.dragging)return;S.shF=n}
   else if(a==='sh'){S.shOpen=S.shOpen||{};S.shOpen[n]=!S.shOpen[n]}
   else if(a==='want'){const t=P[n].t[(S.ptier&&S.ptier[n])||S.tier],nome=(t[3]||[])[0]||P[n].n;if(!S.shelf.some(i=>i.n===nome)){S.shelf.unshift({id:String(Date.now()),n:nome,tp:P[n].n,aberto:hoje(),meses:12,st:'quero'});toast('Na sua lista de compras')}}
