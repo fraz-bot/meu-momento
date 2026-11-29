@@ -560,7 +560,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1795938964";</script>
+<script>window.MM_VER="1795941074";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -1690,6 +1690,12 @@ nav button[aria-current="page"] svg{color:var(--terra)}
 .pf-row2 .pf-shb{font-size:15px;padding-left:8px;padding-right:8px;display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap}
 .pf-lk{display:grid;justify-items:center;gap:6px;margin-top:2px}
 .pf-lk .pf-det{width:100%}
+.sos-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #EBC9B8;background:#FFF7F2;color:#8C4A33;font:inherit;font-size:14px;font-weight:700;border-radius:99px;padding:8px 13px;cursor:pointer;box-shadow:0 4px 12px rgba(160,90,60,.12);white-space:nowrap}
+.sos-chip svg{color:#B9603E}
+.hj-gr2 .sos-chip{position:absolute;right:0;top:8px;z-index:2;padding:7px 12px}
+.hj-gr2 h1{padding-right:84px}
+.pl-hs{position:relative}.pl-hs .sos-chip{position:absolute;right:0;top:4px}
+.rt-dup{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F3ECE4;color:#6B4A36;font-size:13.5px;line-height:1.4;text-align:left}.rt-dup svg{flex:none;color:#9A6A4E;margin-top:1px}.rt-dup b{color:#4A2A1E}
 /* paywall por cima do app */
 .pwov{position:fixed;inset:0;z-index:80;background:#F6E3D8;overflow:hidden;animation:pwovi .3s ease}
 .pwov .pwz{margin:0;height:100dvh;max-height:100dvh;padding-top:calc(10px + env(safe-area-inset-top))}
@@ -3078,15 +3084,29 @@ const RT_NM={m:'manhã',n:'noite'};
 const rtHora=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const ritDone=(per,st)=>st.t==='k'?isDone(per,st.k):shDone(per,st.id);
 /* produto da prateleira para cada passo: só o que ela TEM, sem os que o scanner mandou evitar, sem repetir o mesmo produto em dois passos */
+/* Em que etapa da rotina o produto entra (29/11). Usa o tipo do produto primeiro (protetor, limpeza, creme) e depois os ativos lidos pelo scanner.
+   Sérum ou óleo sem ativo conhecido não vira "Sérum de niacinamida": entra como passo próprio, na ordem certa. */
+function rotKey(i){if(!i||i.cat==='cabelo'||i.cat==='corpo'||shCat(i)!=='rosto')return '';let sn=null;try{sn=cgSnap(i)}catch(e){}const c=sn&&sn.cmp;
+  const t=(typeof cgNorm==='function'?cgNorm:x=>String(x).toLowerCase())([i.n,i.tp,sn&&sn.idr&&sn.idr.categoria,c&&c.rotina&&c.rotina.etapa,...((c&&Array.isArray(c.ativos)?c.ativos:[]).map(a=>a&&a.nome))].filter(Boolean).join(' '));
+  if(/protetor|fps|solar|sunscreen|filtro uv/.test(t))return 'fps';
+  if(/limp|espuma|sabonete|cleans|micelar|demaquil/.test(t))return 'limpador';
+  const serum=/serum|ampola|essencia|oleo|oil\b|booster|concentrado/.test(t);
+  if(!serum&&/hidrat|creme|locao|moistur|emulsao|gel.creme|manteiga|balm/.test(t))return 'hidr';
+  if(/retin/.test(t))return 'retinol';if(/vitamina c|vit\.? ?c\b|ascorb/.test(t))return 'vitc';if(/salic|\bbha\b|\baha\b|glicol|lactic|esfolia|peeling/.test(t))return 'bha';
+  if(/niacin/.test(t))return 'niacina';if(/hialur/.test(t))return 'hialu';if(/cica|centella|calmante|pantenol|panthenol/.test(t))return 'calmante';
+  return ''}
+const KORD={limpador:1,vitc:2,niacina:2,retinol:2,bha:2,hialu:2.5,calmante:2.5,hidr:4,fps:5};
+function rotOrd(i){const t=String((i.n||'')+' '+(i.tp||'')).toLowerCase();return /óleo|oleo|oil/.test(t)?3.5:/sérum|serum|ampola|essência|essencia/.test(t)?2.6:/creme|hidrat|loção|locao/.test(t)?4:/protetor|fps/.test(t)?5:3}
 function ritProd(k,per,used){
-  const c=temP().filter(i=>i.v!=='evitar'&&!used.has(i.id)&&shelfKey(i)===k);
+  const c=temP().filter(i=>i.v!=='evitar'&&!used.has(i.id)&&rotKey(i)===k);
   c.sort((a,b)=>(inRot(b,per)-inRot(a,per))||((b.v==='serve')-(a.v==='serve')));
   return c[0]||null}
 function ritSteps(per){
   const ks=per==='m'?getR().m:getR().n,used=new Set();
   const st=ks.map(k=>{const it=ritProd(k,per,used);if(it)used.add(it.id);return{t:'k',k,it}});
   const extra=temP().filter(i=>inRot(i,per)&&i.v!=='evitar'&&!used.has(i.id)).map(i=>({t:'s',id:i.id,it:i}));
-  return [...st,...extra]}
+  /* os produtos extras entram na ordem de uso (sérum antes do óleo, óleo antes do hidratante, protetor por último) */
+  const all=[...st,...extra],o=x=>x.t==='k'?(KORD[x.k]||3):rotOrd(x.it);return all.map((x,j)=>[x,j]).sort((a,b)=>(o(a[0])-o(b[0]))||(a[1]-b[1])).map(x=>x[0])}
 const ritFirst=(per,st)=>{const i=st.findIndex(s=>!ritDone(per,s));return i<0?0:i};
 const ritDoneAll=per=>{const l=S.log[hoje()];return !!(l&&l[per+'Ok'])};
 /* registra de verdade: passo, produto usado, horário. Usa o mesmo registro (S.log) da rotina, então pontos, sequência e medalhas continuam valendo */
@@ -3130,6 +3150,10 @@ function ritAct(v){
 const rtSeg=v=>v<60?v+' segundos':(v%60?Math.floor(v/60)+' min '+(v%60)+' s':(v/60)+(v===60?' minuto':' minutos'));
 function rtSegLer(){const b=document.querySelector('.rt-tm.go');const m=b&&b.dataset.rit&&b.dataset.rit.match(/tm\|(\d+)/);return m?+m[1]:30}
 function ritThumb(it,sz,k){return it&&it.img?`<img class="rt-th" style="width:${sz}px;height:${sz}px" src="${it.img}" alt="">`:`<span class="rt-th" style="width:${sz}px;height:${sz}px">${it?gShelf(it,sz-10):pimg(k||'hidr',sz-10)}</span>`}
+/* dois produtos do mesmo tipo no mesmo período (ex.: dois hidratantes): explica no ritual e na rotina para não parecer erro (29/11) */
+function ritDup(per,st,steps){try{if(!st||!st.it)return null;const L=steps||ritSteps(per);
+  if(st.t==='s'){const k=rotKey(st.it);if(!k||!P[k])return null;const j=L.findIndex(x=>x.t==='k'&&x.k===k&&x.it);return j<0?null:{tipo:P[k].n,outro:L[j].it.n,etapa:j+1,extra:true}}
+  const j=L.findIndex(x=>x.t==='s'&&rotKey(x.it)===st.k);return j<0?null:{tipo:P[st.k].n,outro:L[j].it.n,etapa:j+1,extra:false}}catch(e){return null}}
 function ritView(){
   const R=S.rit,per=R.per,steps=ritSteps(per),n=steps.length,pn=RT_NM[per];
   if(!n){S.rit=null;return rotHome()}
@@ -3147,6 +3171,7 @@ function ritView(){
   const chip=(st.it)?`<span class="rt-has">${ic('checkc',16)}Você já tem este produto</span>`
     :(st.t==='k'?(()=>{const ex=((P[k].t[S.tier]||P[k].t.mid)[3]||[])[0];return ex?`<button class="rt-add" data-rsh="${per}|${k}">${ic('plus',14)}Adicionar à prateleira</button>`:`<span class="rt-no">Ainda não está na sua prateleira</span>`})():'');
   const aviso=st.it&&st.it.v==='cuidado'?`<p class="rt-warn">${ic('alert',14)}O scanner sugeriu cuidado com este produto para a sua pele.</p>`:'';
+  const dup=ritDup(per,st,steps),dupN=dup?`<p class="rt-dup">${ic('sparkle',15)}<span>${dup.extra?`Você tem dois produtos de <b>${esc(dup.tipo.toLowerCase())}</b>. O ${esc(dup.outro)} ficou na etapa ${dup.etapa} e este é um passo a mais.`:`Você também tem <b>${esc(dup.outro)}</b>, que aparece como passo a mais na etapa ${dup.etapa}.`} Pode usar os dois, um depois do outro, ou tirar um deles na sua rotina.</span></p>`:'';
   const dots=steps.map((s,j)=>{const d=ritDone(per,s),cur=j===i,can=d||cur||j<=first;return `<button class="rt-d ${d?'ok':''} ${cur?'on':''}" ${can?`data-rit="go|${j}"`:'disabled'} aria-label="Etapa ${j+1}${d?' concluída':''}" ${cur?'aria-current="step"':''}>${d?ic('check',12):''}</button>`}).join('<i></i>');
   const tm=secs?(R.tm&&R.tmI===i?`<div class="rt-tm"><span>${ic('clock',22)}</span><b id="rt-tm">${Math.max(0,Math.ceil((R.tm-Date.now())/1000))} s</b></div>`:`<div class="rt-tmw"><button class="rt-tma" data-rit="tmd|-15" aria-label="Menos 15 segundos" ${secs<=15?'disabled':''}>−</button><button class="rt-tm go" data-rit="tm|${secs}"><span>${ic('clock',22)}</span><b>${rtSeg(secs)}</b><small>${secs!==sug?'Sugestão: '+sug+' s · toque para iniciar':'Toque para cronometrar'}</small></button><button class="rt-tma" data-rit="tmd|15" aria-label="Mais 15 segundos" ${secs>=300?'disabled':''}>+</button></div>`):'';
   const last=i===n-1,sub=S.rot?'Rotina personalizada para a sua pele.':'Rotina básica. Faça a análise para personalizar.';
@@ -3157,7 +3182,7 @@ function ritView(){
     <div class="rt-st" role="group" aria-label="Progresso do ritual">${dots}</div>
     <div class="rt-body"><div class="rt-card ${fresh?(R.dir==='b'?'inb':'inf'):''} ${R.anim?'fin':''}" data-k="${per}${i}">
       <div class="rt-row"><span class="rt-pill">ETAPA ${i+1} DE ${n}</span><span class="rt-clk">${per==='m'?'Manhã':'Noite'} · ${rtHora()}</span></div>
-      <div class="rt-prod">${ritThumb(st.it,84,k)}<div class="rt-pi"><h2>${esc(nome)}</h2>${prod}${chip}</div></div>${aviso}
+      <div class="rt-prod">${ritThumb(st.it,84,k)}<div class="rt-pi"><h2>${esc(nome)}</h2>${prod}${chip}</div></div>${aviso}${dupN}
       <div class="rt-blk"><h3>${ic('routine',18)}Como fazer</h3><p>${esc(como)}</p></div>
       ${mot?`<div class="rt-why"><h3>${ic('sparkle',18)}Por que este passo?</h3><p>${esc(mot)}</p>${f&&f.motivo?`<small>As notas da análise por imagem são estimativas.</small>`:''}</div>`:''}
       ${tm}</div></div>
@@ -3185,10 +3210,10 @@ function ritRec(){
 function rotHome(){
   const per=S.period,h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite',nm=S.nome?', '+esc(S.nome):'';
   const dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),dtx=dt.charAt(0).toUpperCase()+dt.slice(1).replace(', ',' · ');
-  const R_=getR(),card=p=>{const ks=p==='m'?R_.m:R_.n,fe=ks.filter(k=>isDone(p,k)).length,ok=ritDoneAll(p);
+  const R_=getR(),stN=p=>{try{return ritSteps(p)}catch(e){return (p==='m'?R_.m:R_.n).map(k=>({t:'k',k}))}},card=p=>{const ks=stN(p),fe=ks.filter(x=>ritDone(p,x)).length,ok=ritDoneAll(p);
     return `<button class="rt-pc ${p==='n'?'nt':''}" data-rper="${p}" aria-pressed="${per===p}"><span class="rt-pci">${ic(p==='m'?'sun':'moon',34)}</span><b>${p==='m'?'Manhã':'Noite'}</b><strong>${ks.length} etapas</strong>
       <span class="rt-stt ${ok?'ok':fe?'part':''}">${ok?ic('checkc',16)+'Concluída':fe?fe+' de '+ks.length:ic('clock',16)+'Pendente'}</span></button>`};
-  const ks=per==='m'?R_.m:R_.n,okp=ritDoneAll(per);
+  const ks=stN(per),okp=ritDoneAll(per);
   const cta=S.rot?`<button class="rt-cta big" data-rit="start|${per}"><span class="rt-play">${ic('sparkle',26)}</span><span><b>${okp?'Rever meu ritual':'Começar meu ritual'}</b><small>${per==='m'?'Manhã':'Noite'} · ${ks.length} etapas${okp?' · já concluído hoje':''}</small></span></button>`
     :`<button class="rt-cta big" data-act="montar-rotina" ${S.rotBusy?'disabled':''}><span class="rt-play">${ic('sparkle',26)}</span><span><b>${S.rotBusy?'Montando…':'Montar minha rotina'}</b><small>Personalizada com a sua análise</small></span></button>`;
   const d0=new Date();d0.setDate(d0.getDate()-((d0.getDay()+6)%7));const tdy=ymd(new Date());
@@ -3302,7 +3327,7 @@ function viewRotina(){
   if(hairOk()||bqDone())return viewRotinaHub();
   return rotHome()}
 function viewRotinaFull(){
-  const R_=getR(),per=S.period,ks=per==='m'?R_.m:R_.n,n=ks.length,fe=ks.filter(k=>isDone(per,k)).length,okp=ritDoneAll(per);
+  const R_=getR(),per=S.period,ks=per==='m'?R_.m:R_.n,stA=(()=>{try{return ritSteps(per)}catch(e){return ks.map(k=>({t:'k',k}))}})(),n=stA.length,fe=stA.filter(x=>ritDone(per,x)).length,okp=ritDoneAll(per);
   const an=(S.analises||[]).slice().sort((x,y)=>x.d<y.d?-1:1).pop(),dtA=an?new Date(an.d+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'}):'';
   const rp=S.rot&&S.rot.resumo?esc(S.rot.resumo):'Faça a análise do rosto para personalizar a sua rotina.';
   const head=`<div class="r2-h"><i class="r2-sw" aria-hidden="true"></i>${S.nome?`<small class="r2-ey">Exclusiva para ${esc(S.nome)}</small>`:''}<div class="r2-t"><h1>Minha Rotina</h1></div><p>${rp}</p></div>`;
@@ -3311,8 +3336,8 @@ function viewRotinaFull(){
         :`<button class="btn" data-go="pele|analise" style="margin-top:12px;width:100%">${ic('face')}Personalizar com a foto</button>`}
       ${S.rotErr?`<p class="note" role="alert" style="color:var(--alert)">${esc(S.rotErr)}</p>`:''}</div>`;
   const nc=conflitos().length,fn=faseNota(),nmP=per==='m'?'manhã':'noite',meus=temP().filter(i=>inRot(i,per)),fora=temP().filter(i=>!inRot(i,per));
-  const prow=i=>{const d=shDone(per,i.id);return `<div class="r2-r2"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-shdone="${per}|${i.id}" aria-label="Marcar ${esc(i.n)}" aria-pressed="${d}">${ic('check',15)}</button><div class="r2-rb" style="cursor:default"><span class="r2-im">${shTh(i,38)}</span><span class="r2-rt"><b>${esc(i.n)}</b><small>${i.v==='evitar'?'O scanner sugeriu evitar para a sua pele':i.v==='cuidado'?'Comece aos poucos':'Da sua prateleira'}</small></span><button class="chip" data-shrot="${i.id}|${per}" style="font-size:12px;flex:none">Tirar</button></div></div></div>`};
-  const row=k=>{const f=infoAny(k),d=isDone(per,k),o=!!(S.rsx&&S.rsx[k]),mine=temP().find(i=>shelfKey(i)===k&&i.v!=='evitar');return `<div class="r2-r2${o?' open':''}"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-done="${per}|${k}" aria-label="Marcar ${P[k].n}" aria-pressed="${d}">${ic('check',15)}</button><button class="r2-rb" data-act="rsx|${k}" aria-expanded="${o}"><span class="r2-im">${pimg(k,38)}</span><span class="r2-rt"><b>${P[k].n}</b><small>${mine?'Você usa: '+esc(mine.n):esc((f&&f.como)||STEPS[k]||'')}</small></span>${d?'':'<span class="xpchip">+10</span>'}${ic('chev',17)}</button></div>${o?`<div class="r2-dt"><p>${esc((f&&f.como)||STEPS[k]||'')}</p>${f&&f.motivo?`<p class="r2-mt">${esc(f.motivo)}</p>`:''}${(()=>{const ex=((P[k].t[S.tier]||P[k].t.mid)[3]||[])[0];if(!ex)return '';if(FOTOS)return prodCard(ex,k,S.tier);const ja=S.shelf.some(i=>i.n===ex&&stOf(i)==='tenho');return `<div class="rsx-p"><span>${ic('tag',14)}<em>Sugestão:</em> ${esc(ex)}</span>${ja?`<b>${ic('check',13)}Na prateleira</b>`:`<button class="chip" data-rsh="${per}|${k}">${ic('plus',13)}Prateleira</button>`}</div>`})()}</div>`:''}</div>`};
+  const prow=i=>{const d=shDone(per,i.id);return `<div class="r2-r2"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-shdone="${per}|${i.id}" aria-label="Marcar ${esc(i.n)}" aria-pressed="${d}">${ic('check',15)}</button><div class="r2-rb" style="cursor:default"><span class="r2-im">${shTh(i,38)}</span><span class="r2-rt"><b>${esc(i.n)}</b><small>${i.v==='evitar'?'O scanner sugeriu evitar para a sua pele':i.v==='cuidado'?'Comece aos poucos':(()=>{const k=rotKey(i);return k&&P[k]&&(per==='m'?getR().m:getR().n).includes(k)?'Passo a mais · 2º '+P[k].n.toLowerCase():'Da sua prateleira'})()}</small></span><button class="chip" data-shrot="${i.id}|${per}" style="font-size:12px;flex:none">Tirar</button></div></div></div>`};
+  const row=(k,mine)=>{const f=infoAny(k),d=isDone(per,k),o=!!(S.rsx&&S.rsx[k]);return `<div class="r2-r2${o?' open':''}"><div class="r2-r${d?' done':''}"><button class="r2-ck" data-done="${per}|${k}" aria-label="Marcar ${P[k].n}" aria-pressed="${d}">${ic('check',15)}</button><button class="r2-rb" data-act="rsx|${k}" aria-expanded="${o}"><span class="r2-im">${mine?shTh(mine,38):pimg(k,38)}</span><span class="r2-rt"><b>${P[k].n}</b><small>${mine?'Você usa: '+esc(mine.n):esc((f&&f.como)||STEPS[k]||'')}</small></span>${d?'':'<span class="xpchip">+10</span>'}${ic('chev',17)}</button></div>${o?`<div class="r2-dt"><p>${esc((f&&f.como)||STEPS[k]||'')}</p>${f&&f.motivo?`<p class="r2-mt">${esc(f.motivo)}</p>`:''}${(()=>{const ex=((P[k].t[S.tier]||P[k].t.mid)[3]||[])[0];if(!ex)return '';if(FOTOS)return prodCard(ex,k,S.tier);const ja=S.shelf.some(i=>i.n===ex&&stOf(i)==='tenho');return `<div class="rsx-p"><span>${ic('tag',14)}<em>Sugestão:</em> ${esc(ex)}</span>${ja?`<b>${ic('check',13)}Na prateleira</b>`:`<button class="chip" data-rsh="${per}|${k}">${ic('plus',13)}Prateleira</button>`}</div>`})()}</div>`:''}</div>`};
   return `<div class="stack rt2">${head}
   <p class="r2-base">${ic('face',16)}<span>${an?'Baseada na sua análise de '+dtA:'Sem análise de pele ainda'}</span><button data-go="pele|analise">${an?'Refazer':'Analisar'}</button></p>
   ${norot_}
@@ -3322,7 +3347,7 @@ function viewRotinaFull(){
   <div class="r2-pd min"><span class="hj-ring" style="--p:${n?Math.round(fe/n*100):0}"><b>${fe}/${n}</b></span><span class="r2-pt"><b>Rotina da ${per==='m'?'manhã':'noite'}</b><small>${n} ${n===1?'cuidado':'cuidados'} · ~${Math.max(2,n)} min${okp?' · concluída hoje':''}</small></span>${S.rot?`<button class="r2-go" data-rit="start|${per}">${ic(okp?'check':'play',16)}${okp?'Rever':'Iniciar'}</button>`:''}</div>
   ${bloq(per)?lockRow(per):''}
   <div class="r2-sec"><h3>Meus cuidados</h3></div>
-  <div class="r2-ls min${render._rsw?' rsw':''}">${ks.map(row).join('')}${meus.map(prow).join('')}</div>
+  <div class="r2-ls min${render._rsw?' rsw':''}">${(()=>{let L=[];try{L=ritSteps(per)}catch(e){L=ks.map(k=>({t:'k',k}))}return L.map(x=>x.t==='k'?row(x.k,x.it):prow(x.it)).join('')})()}</div>
   ${fora.length?`<div class="r2-add"><small>Adicionar da prateleira à rotina da ${nmP}</small><div class="regg" style="gap:6px">${fora.map(i=>`<button class="rg" style="font-size:13px" data-shrot="${i.id}|${per}">+ ${esc(i.n)}</button>`).join('')}</div></div>`:!temP().length?`<div class="r2-add"><small>Guarde um produto na prateleira para usar aqui na sua rotina.</small><button class="rg" data-go="escanear">${ic('scan',14)}Escanear um produto</button></div>`:''}
   ${(()=>{const o=!!(S.hjo&&S.hjo.rf);return `<section class="hj-x${o?' open':''}"><button class="hj-xh" data-act="hjx|rf" aria-expanded="${o}"><span><b>Mais da sua rotina</b><small>Tratamentos, cabelo na rotina e dica do dia</small></span>${ic('chev',18)}</button>${o?`<div class="hj-xb" style="display:flex;flex-direction:column;gap:12px">${tratRot(per)}${hairRot()}${dicaCard()}</div>`:''}</section>`})()}
   ${per==='m'?guia('Depois, a rotina da noite','Ver noite','data-go="rotina|n"'):guia('Quanto custa tudo isso?','Ver produtos','data-go="produtos|rec"')}</div>`;
@@ -4019,7 +4044,7 @@ function viewHoje(){
   const ben=(HJ_BEN[tip[0]]||[]).map(b=>`<span>${esc(b)}</span>`).join('');
   const got=BADGES.filter(b=>S.badges[b.id]),nxtB=BADGES.find(b=>!S.badges[b.id]),last=got.slice().sort((a,b)=>String(S.badges[b.id])<String(S.badges[a.id])?-1:1)[0];
   return `<div class="stack hj hj2">
-  <div class="hj-gr2"><i class="hj-pet" aria-hidden="true"></i><h1>${hi}, ${esc(S.nome)} <span>${ic('heart',22)}</span></h1><p>${st>1?`${st} dias seguidos cuidando de você.`:'Seu momento começa aqui.'}</p></div>
+  <div class="hj-gr2"><i class="hj-pet" aria-hidden="true"></i><h1>${hi}, ${esc(S.nome)} <span>${ic('heart',22)}</span></h1><p>${st>1?`${st} dias seguidos cuidando de você.`:'Seu momento começa aqui.'}</p><button class="sos-chip sm" data-go="sos" aria-label="Pellie SOS: espinha ou irritação">${ic('spot',16)}SOS</button></div>
   ${rit}
   ${retroCard()}
   ${cgC}
@@ -4056,7 +4081,7 @@ function viewPele0(){
   const body=!ver()&&sub!=='analise'?paywall({evo:'Diário e evolução',ba:'Antes e depois',reg:'Registros'}[sub]||'Recurso do Pellie Pro',{evo:'chart',ba:'image',reg:'routine'}[sub]||'crown','Acompanhe a sua pele ao longo do tempo.'):sub==='evo'?viewEvo():sub==='ba'?viewAD():sub==='reg'?viewRegistros():viewAnalise();
   const sob=sub==='analise'&&(S.pv||S.pleCap||S.analyzing);
   const evoA=sub!=='analise',SUBS2=SUBS.filter(x=>x[0]!=='analise');
-  return `${sob?'':`<div class="pl-h"><h1>${evoA?'Evolução':'Pele'}</h1><p>${evoA?'Acompanhe a sua pele ao longo do tempo.':'Analise, acompanhe e evolua o cuidado da sua pele.'}</p></div>
+  return `${sob?'':`<div class="pl-h pl-hs"><h1>${evoA?'Evolução':'Pele'}</h1>${evoA?'':`<button class="sos-chip" data-go="sos" aria-label="Pellie SOS: espinha ou irritação">${ic('spot',16)}SOS espinha</button>`}<p>${evoA?'Acompanhe a sua pele ao longo do tempo.':'Analise, acompanhe e evolua o cuidado da sua pele.'}</p></div>
   ${evoA?`<div class="pl-tabs pl-tabs3" role="group" aria-label="Seção da evolução">${SUBS2.map(([k,i_,l])=>`<button data-sub="${k}" aria-pressed="${sub===k}">${ic(i_,20)}<span>${l}</span></button>`).join('')}</div>`:''}`}${body}`;
 }
 const PCAM={stream:null,facing:'user',busy:false,fail:false,run:0,iv:null,ready:false,al:false};
@@ -6146,7 +6171,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.scanSheet){S.scan
 
 /* Rotina acompanha a prateleira: produto novo que ela TEM entra na rotina do período certo (uma vez, sem mexer nos produtos antigos nem no que ela já ajustou) */
 const SH_RA_TS=1795637000000;
-function shAutoPer(i){if(i.cat==='cabelo'||i.cat==='corpo'||shCat(i)!=='rosto'||i.v==='evitar')return '';const k=shelfKey(i),R=getR(),inM=R.m.includes(k),inN=R.n.includes(k);
+function shAutoPer(i){if(i.cat==='cabelo'||i.cat==='corpo'||shCat(i)!=='rosto'||i.v==='evitar')return '';const k=rotKey(i),R=getR(),inM=!!k&&R.m.includes(k),inN=!!k&&R.n.includes(k);
+  if(!k){let sn=null;try{sn=cgSnap(i)}catch(e){}const pd=sn&&sn.cmp&&sn.cmp.rotina&&sn.cmp.rotina.periodo;return pd==='manha'?'m':pd==='noite'?'n':pd==='ambos'?'mn':/óleo|oleo|oil/i.test((i.n||'')+' '+(i.tp||''))?'n':'mn'}
   if(inM||inN)return (inM?'m':'')+(inN?'n':'');
   if(S.gest==='sim'&&(k==='retinol'||k==='bha'))return '';if(S.fase==='barreira'&&['retinol','vitc','niacina','bha'].includes(k))return '';
   return {fps:'m',vitc:'m',limpador:'mn',retinol:'n',bha:'n',niacina:'mn',hialu:'mn',calmante:'n',hidr:'mn'}[k]||''}
