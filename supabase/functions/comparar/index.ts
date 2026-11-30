@@ -33,7 +33,12 @@ async function sha256(t: string) {
   return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-const PROMPT = (dados: string) => `Você é uma esteticista que explica, em português do Brasil e em poucas linhas, a comparação entre dois produtos cosméticos (A e B) para UMA pessoa. Só cuidados cosméticos.
+// IDIOMA (29/11/2026, etapa 4): o app manda "lang" quando não está em português. Sem "lang", tudo continua igual.
+const IDIOMAS: Record<string, string> = {
+  es: 'espanhol do México, tratando a pessoa por "tú"', en: "inglês dos Estados Unidos",
+  fr: 'francês da França, tratando a pessoa por "tu"', it: 'italiano da Itália, tratando a pessoa por "tu"', tr: 'turco da Turquia, tratando a pessoa por "sen"',
+};
+const PROMPT = (dados: string, lang = "pt") => (IDIOMAS[lang] ? `IDIOMA: escreva summary, reasons, cautions e limitations em ${IDIOMAS[lang]} (não em português). Os nomes dos produtos ficam como estão.\n` : "") + `Você é uma esteticista que explica, ${IDIOMAS[lang] ? "" : "em português do Brasil e "}em poucas linhas, a comparação entre dois produtos cosméticos (A e B) para UMA pessoa. Só cuidados cosméticos.
 DADOS (JSON, já calculados pelo aplicativo; não existem outros dados):
 ${dados}
 Responda SOMENTE com um JSON neste formato:
@@ -139,7 +144,8 @@ Deno.serve(async (req: Request) => {
   if (base === "insufficient_data") return json({ codigo: "dados", erro: "Faltam dados para explicar esta comparação." }, 422);
 
   // 4) Chave do cache: do app + versão do prompt + modelo + usuária (nunca compartilhado entre contas).
-  const chave = (await sha256(`${user.id}|${chaveCli}|${PROMPT_V}|${MODELO}`)).slice(0, 48);
+  const lang = IDIOMAS[String(body?.lang ?? "")] ? String(body.lang) : "pt";
+  const chave = (await sha256(`${user.id}|${chaveCli}|${PROMPT_V}|${MODELO}${lang === "pt" ? "" : "|" + lang}`)).slice(0, 48);
 
   // 5) Reserva atômica: cache, idempotência, ritmo e cota mensal na mesma transação.
   const { data: rv, error: eRv } = await admin.rpc("reservar_comparacao", { p_user: user.id, p_chave: chave, p_limite: LIMITE_MES, p_ritmo: LIMITE_RITMO_MIN });
@@ -163,7 +169,7 @@ Deno.serve(async (req: Request) => {
 
   // 6) Chamada ao modelo (contexto compacto, saída curta em JSON, sem fotos).
   try {
-    const corpo: Record<string, unknown> = { model: MODELO, max_tokens: MAX_SAIDA, messages: [{ role: "user", content: PROMPT(dados) }] };
+    const corpo: Record<string, unknown> = { model: MODELO, max_tokens: MAX_SAIDA, messages: [{ role: "user", content: PROMPT(dados, lang) }] };
     if (MODELO.includes("haiku")) corpo.thinking = { type: "disabled" };
     const chamar = () => fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",

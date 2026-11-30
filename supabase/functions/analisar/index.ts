@@ -18,6 +18,23 @@ const USAR_RESERVA = false;
 const MODELO_POR_TIPO: Record<string, string> = {};
 const COM_PENSAMENTO = new Set(["produto_cmp"]);
 const MAX_SAIDA_POR_TIPO: Record<string, number> = { produto_cmp: 8000, assistente: 900 };
+// CUSTO REAL (29/11/2026): preço por milhão de tokens, em US$, para gravar o custo de cada chamada em uso_ia.custo_usd.
+// Haiku 5.5: valores para prompts de até 100 mil tokens; acima disso, todos os preços multiplicam por 5.
+// Ao trocar de modelo ou se o preço mudar, conferir em platform.claude.com/docs/en/about-claude/pricing e ajustar aqui.
+const PRECOS_IA: Record<string, { in: number; out: number; cacheLe: number; cacheGrava: number; x100k?: number }> = {
+  "claude-haiku-5-5": { in: 0.10, out: 0.50, cacheLe: 0.01, cacheGrava: 0.125, x100k: 5 },
+  "claude-sonnet-5-5": { in: 2, out: 10, cacheLe: 0.10, cacheGrava: 2.5 },
+};
+// Custo em US$ de uma chamada (null se o modelo não estiver na tabela). O nome pode vir com sufixo, como "claude-haiku-5-5@low+repeticao".
+function custoUsd(modelo: string, usage: any): number | null {
+  const p = PRECOS_IA[String(modelo).split(/[@+]/)[0]];
+  if (!p || !usage) return null;
+  const tin = Number(usage.input_tokens) || 0, tout = Number(usage.output_tokens) || 0;
+  const tle = Number(usage.cache_read_input_tokens) || 0, tgr = Number(usage.cache_creation_input_tokens) || 0;
+  const mult = p.x100k && tin + tle + tgr > 100_000 ? p.x100k : 1;
+  const c = (tin * p.in + tout * p.out + tle * p.cacheLe + tgr * p.cacheGrava) * mult / 1_000_000;
+  return Math.round(c * 1e8) / 1e8;
+}
 // TESTE DE ESFORÇO (27/11/2026): quanto a IA "pensa" na comparação do produto (produto_cmp), o que mais pesa no custo e no tempo.
 // Controlado pelo segredo CMP_ESFORCO no Supabase, sem publicar a função de novo:
 //   "padrao" = esforço médio (o padrão do Haiku 5.5) · "low" = esforço baixo · "off" = sem pensamento · "ab" = sorteia low ou off a cada comparação (teste lado a lado).
@@ -49,6 +66,22 @@ const CORS = {
 };
 const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+// IDIOMA (29/11/2026, etapa 4): o app manda "lang" quando não está em português. Sem "lang", nada muda (português).
+// A identificação do produto (produto_id) continua em português: o resultado vai para o atalho por código de barras, que é compartilhado entre todas as pessoas.
+const IDIOMAS: Record<string, string> = {
+  es: 'espanhol do México, tratando a pessoa por "tú"',
+  en: "inglês dos Estados Unidos",
+  fr: 'francês da França, tratando a pessoa por "tu"',
+  it: 'italiano da Itália, tratando a pessoa por "tu"',
+  tr: 'turco da Turquia, tratando a pessoa por "sen"',
+};
+function instrIdioma(tipo: string, lang: string): string {
+  const nome = IDIOMAS[lang];
+  if (!nome || tipo === "produto_id") return "";
+  if (tipo === "assistente") return `\n\nIDIOMA: responda em ${nome}, mesmo que as instruções acima estejam em português. Nomes de produtos e marcas ficam como estão.`;
+  return `\n\nIDIOMA DA RESPOSTA: mesmo que as instruções acima digam "em português", escreva em ${nome} todos os textos livres (frases, resumos, motivos, dicas, mensagens de "erro" e listas descritivas). Continue em português, exatamente como no formato pedido, as chaves do JSON e os valores fixos de opção (os separados por "|", como tipo, categoria, veredito e aspecto). Nomes de produtos, marcas e ingredientes (INCI) ficam como estão.`;
+}
 
 const FIM = "Não faça diagnóstico, não cite doenças, não tente identificar a pessoa. Seja realista e prudente: uma foto não substitui avaliação presencial.";
 
@@ -99,7 +132,7 @@ confianca = quão seguro você está de que identificou o produto certo pelo que
 alternativas: só se houver dúvida real entre produtos parecidos (até 3); se não houver dúvida, [].
 lista_lida = true só se a lista de ingredientes aparece legível na foto.
 na_mao = true somente se uma mão ou dedos aparecem segurando o produto ou tocando nele na foto; se o produto está apoiado numa superfície ou não há mão visível, false.
-caixa = retângulo justo em volta da embalagem do produto na imagem, em frações de 0 a 1 (x0,y0 = canto superior esquerdo; x1,y1 = canto inferior direito), sem incluir mão, fundo ou barras de tela; se não der para saber, use null.
+caixa = retângulo justo em volta da embalagem principal inteira, de ponta a ponta (inclua sempre tampa, conta-gotas, válvula, pump ou bico), em frações de 0 a 1 (x0,y0 = canto superior esquerdo; x1,y1 = canto inferior direito), sem incluir mão, fundo, objetos decorativos, acessórios, discos, gotas ou texturas mostrados fora da embalagem, nem barras de tela; se não der para saber, use null.
 quantidade, unidade e codigo_barras: só se estiverem escritos e legíveis na embalagem; se não, null.
 Nunca invente nome, marca, volume ou ingredientes que não estejam legíveis. Se o nome não estiver legível, use null e confianca baixa.`,
   },
@@ -313,6 +346,7 @@ Deno.serve(async (req: Request) => {
       const content: any[] = [];
       if (P.img) content.push({ type: "image", source: { type: "base64", media_type: mediaType, data: imagem } });
       let textoPrompt = P.texto(contexto || "sem informações");
+      textoPrompt += instrIdioma(tipo, String(body?.lang ?? "pt"));
       if (pedirPreco && precoCtx) {
         const r = precoCtx.ref, q = precoCtx.chave.qtd;
         textoPrompt += `\nInclua também, no mesmo JSON, o campo "market_price":{"status":"available|insufficient_data","country":"${precoCtx.pais}","currency":"${precoCtx.moeda}","estimated_min":número ou null,"estimated_max":número ou null}.\nEstime a faixa de preço de varejo, em ${precoCtx.moeda}, de "${limpo(r.marca)} ${limpo(r.nome)}${r.variante ? " " + limpo(r.variante) : ""}" na embalagem de ${q.n} ${q.u}, no mercado ${precoCtx.pais}. É uma estimativa aproximada, feita de memória, e não uma cotação de lojas. Não pesquise. Se não conhecer este produto exato, estime pela marca, pela categoria e pelo tamanho, com uma faixa mais ampla. Use "insufficient_data" (min e max null) só se não der nem para saber que tipo de produto é.`;
@@ -320,14 +354,14 @@ Deno.serve(async (req: Request) => {
       content.push({ type: "text", text: textoPrompt });
 
       // Chama a IA e devolve o texto + o uso de tokens (para medir o custo real).
-      const chamar = async (modelo: string, onDelta?: (t: string) => void) => {
+      const chamar = async (modelo: string, onDelta?: (t: string) => void, forca?: string) => {
         const t0 = Date.now();
         const corpoIA: Record<string, unknown> = { model: modelo, max_tokens: MAX_SAIDA_POR_TIPO[tipo] ?? 2500, messages: [{ role: "user", content }] };
         if (onDelta) corpoIA.stream = true;   // resultado em partes: o texto vai chegando e o app mostra a nota antes do fim
         if (modelo === MODELO_PADRAO && !COM_PENSAMENTO.has(tipo)) corpoIA.thinking = { type: "disabled" };
         let modo = "";
         if (modelo === MODELO_PADRAO && tipo === "produto_cmp") {
-          const esf = CMP_ESFORCO === "ab" ? (Math.random() < 0.5 ? "low" : "off") : CMP_ESFORCO;
+          const esf = forca ?? (CMP_ESFORCO === "ab" ? (Math.random() < 0.5 ? "low" : "off") : CMP_ESFORCO);
           if (esf === "low") { corpoIA.output_config = { effort: "low" }; modo = "@low"; }
           else if (esf === "off") { corpoIA.thinking = { type: "disabled" }; modo = "@off"; }
         }
@@ -349,7 +383,7 @@ Deno.serve(async (req: Request) => {
         if (onDelta && r.body) {
           // Lê os eventos da IA (SSE): só o texto da resposta vai para o app; o pensamento não.
           const rd = r.body.getReader(), dec = new TextDecoder();
-          let buf = "", txt = "", ok = true; const usage: Record<string, number> = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0 };
+          let buf = "", txt = "", ok = true; const usage: Record<string, number> = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
           while (true) {
             const { value, done } = await rd.read(); if (done) break;
             buf += dec.decode(value, { stream: true });
@@ -358,7 +392,7 @@ Deno.serve(async (req: Request) => {
               const ev = buf.slice(0, i); buf = buf.slice(i + 2);
               const linha = ev.split("\n").find((l) => l.startsWith("data:")); if (!linha) continue;
               let d: any; try { d = JSON.parse(linha.slice(5).trim()); } catch { continue; }
-              if (d.type === "message_start") { const u = d.message?.usage ?? {}; usage.input_tokens = u.input_tokens ?? 0; usage.cache_read_input_tokens = u.cache_read_input_tokens ?? 0; usage.output_tokens = u.output_tokens ?? 0; }
+              if (d.type === "message_start") { const u = d.message?.usage ?? {}; usage.input_tokens = u.input_tokens ?? 0; usage.cache_read_input_tokens = u.cache_read_input_tokens ?? 0; usage.cache_creation_input_tokens = u.cache_creation_input_tokens ?? 0; usage.output_tokens = u.output_tokens ?? 0; }
               else if (d.type === "content_block_delta" && d.delta?.type === "text_delta" && d.delta.text) { txt += d.delta.text; try { onDelta(d.delta.text); } catch (_e) { /* o app saiu */ } }
               else if (d.type === "message_delta" && d.usage) { usage.output_tokens = d.usage.output_tokens ?? usage.output_tokens; }
               else if (d.type === "error") ok = false;
@@ -381,6 +415,7 @@ Deno.serve(async (req: Request) => {
             user_id: userId, tipo, modelo,
             tokens_in: usage?.input_tokens ?? 0, tokens_out: usage?.output_tokens ?? 0,
             tokens_cache: usage?.cache_read_input_tokens ?? 0, ok, latencia_ms: ms,
+            custo_usd: custoUsd(modelo, usage),   // custo real da chamada (29/11/2026)
             preco_evento: tipo === "produto_cmp" ? precoEv : null,
           }).select("id").single();
           usoId = data?.id ?? null;
@@ -391,6 +426,13 @@ Deno.serve(async (req: Request) => {
       let a = await chamar(modelo, onDelta);
       let resultado: any = tipo === "assistente" ? (a.ok && a.txt.trim() ? { resposta: a.txt.trim() } : null) : (a.ok ? ler(a.txt) : null);
       await logUso(modelo + (a.modo ?? ""), a.usage, !!resultado, a.ms ?? null);
+      // 27/11/2026 (Lucas aprovou): se a comparação sem pensamento falhar, repete na hora pensando pouco, sem a pessoa ver erro.
+      if (!resultado && tipo === "produto_cmp" && a.modo === "@off") {
+        try { onDelta?.("\u0000RESET"); } catch (_e) { /* o app saiu */ }
+        a = await chamar(modelo, onDelta, "low");
+        resultado = a.ok ? ler(a.txt) : null;
+        await logUso(modelo + (a.modo ?? "") + "+repeticao", a.usage, !!resultado, a.ms ?? null);
+      }
       // Reserva no Sonnet: desligada durante o teste do Haiku (USAR_RESERVA = false).
       if (!resultado && USAR_RESERVA && modelo !== MODELO_RESERVA) {
         modelo = MODELO_RESERVA;
@@ -479,7 +521,7 @@ Deno.serve(async (req: Request) => {
     const corpo = new ReadableStream({
       async start(ctrl) {
         const env = (o: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch (_e) { /* o app fechou */ } };
-        const [o, st] = await executar((t) => env({ d: t }));
+        const [o, st] = await executar((t) => env(t === "\u0000RESET" ? { reset: true } : { d: t }));
         env({ fim: o, status: st });
         try { ctrl.close(); } catch (_e) { /* já fechado */ }
       },
