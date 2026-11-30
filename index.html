@@ -439,6 +439,7 @@ nav button{font-size:9.6px!important;letter-spacing:-.02em}
 .lg-fl{width:clamp(78px,13vh,120px);height:clamp(78px,13vh,120px);border-radius:42%;background:radial-gradient(circle at 35% 30%,#FFF4EC,#F9D9C6);box-shadow:0 14px 34px rgba(217,169,136,.4),inset 0 2px 8px rgba(255,255,255,.8);display:grid;place-items:center}.lg-fl img{width:56%;height:auto;opacity:.95}
 .lg-bt{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:auto}
 .lg-b{width:100%;min-height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;padding:0 18px}
+.lg-apl{border:0!important;color:#fff!important;background:#000!important;box-shadow:0 10px 24px rgba(0,0,0,.22)!important}
 .lg-ap{border:0!important;color:#fff!important;background:linear-gradient(180deg,#7A4529,#4A2A1E)!important;box-shadow:0 10px 24px rgba(74,42,30,.3)!important}
 .lg-gg{border:1px solid rgba(160,110,80,.18)!important;color:#3B2417!important;background:linear-gradient(180deg,#FFFFFF,#FFF6EE)!important;box-shadow:0 6px 18px rgba(170,128,86,.16)!important}
 .lg-ex{border:1.5px solid #E8CDBB!important;color:#4A2A1E!important;background:rgba(255,246,238,.7)!important;box-shadow:none!important;justify-content:space-between;padding:0 14px 0 20px}.lg-ex span{flex:1;text-align:center}.lg-ex em{font-style:normal;font-size:12px;font-weight:600;color:#8A5A42;background:#F9DCCB;border-radius:999px;padding:5px 10px}
@@ -2805,7 +2806,7 @@ function authView(){
     <div class="lg-hd"><h1>${_t('auth.sua_jornada_de_cuidados_no_seu')}</h1><p>${_t('auth.avalie_sua_pele_e_cabelo_crie')}</p></div>
     <div class="lg-fl" aria-hidden="true"><img src="pellie-flor.png" alt=""></div>
     <div class="lg-bt">
-      <button class="lg-b lg-ap" data-act="login-apple">${APLOGO}<span>${_t('auth.continuar_com_a_apple')}</span></button>
+      <button class="lg-b lg-apl" data-act="login-apple">${APLOGO}<span>${_t('auth.continuar_com_a_apple')}</span></button>
       <button class="lg-b lg-gg" data-act="login-google">${GLOGO}<span>${_t('auth.continuar_com_o_google')}</span></button>
       ${AUTH.err?`<p class="lg-er" role="alert">${esc(AUTH.err)}</p>`:''}
       ${explorar?`<div class="lg-or"><i></i><span>${_t('auth.ou')}</span><i></i></div><button class="lg-b lg-ex" data-act="guest-go">${ic('sparkle',20)}<span>${_t('auth.explorar_sem_login')}</span><em>${_t('auth.versao_de_teste')}</em></button>`:''}
@@ -2813,10 +2814,56 @@ function authView(){
     <ul class="lg-ft"><li><span>${ic('sparkle',22)}</span>${_t('auth.analises_personalizadas')}</li><li><span>${ic('routine',22)}</span>${_t('auth.rotinas_inteligentes')}</li><li><span>${ic('chart',22)}</span>${_t('auth.acompanhamento_da_sua_evolucao')}</li></ul>
     <p class="lg-tm">${_t('auth.ao_continuar_voce_concorda_com')} ${lk('termos',_t('auth.termos_de_uso'))}${_t('geral.conj_e')}${lk('privacidade',_t('auth.politica_de_privacidade'))}.</p></main>`;
 }
-async function loginApple(){AUTH.err=null;try{const u=sb.supabaseUrl,k=sb.supabaseKey,j=await fetch(u+'/auth/v1/settings',{headers:{apikey:k}}).then(r=>r.json());
-  if(!(j&&j.external&&j.external.apple)){AUTH.err=_t('auth.o_login_com_a_apple_ainda_nao');render();return}
-  const {error}=await sb.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err=_t('auth.nao_consegui_abrir_o_login_da');render()}}
-async function loginGoogle(){AUTH.err=null;try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){AUTH.err=_t('auth.nao_consegui_abrir_o_login_do');render()}}
+/* ===== Login com Apple e Google (30/11/2026)
+   - Navegador: OAuth do Supabase com volta para a própria página (como antes).
+   - App nativo (Capacitor): o OAuth abre no navegador do sistema (plugin Browser) e volta por pellie://auth;
+     o listener appUrlOpen abaixo grava a sessão.
+   - iPhone nativo + Apple: login nativo (plugin @capacitor-community/apple-sign-in) → signInWithIdToken com nonce.
+   Para ligar (precisa da conta Apple Developer): ver claude/LOGIN-APPLE.md no projeto. ===== */
+const AUTH_CFG={
+  appScheme:'pellie://auth',              /* adicionar em Supabase > Authentication > URL Configuration > Redirect URLs */
+  appleClientId:'com.gurutech.pellie'     /* Bundle ID do app iOS (confirmar quando o app for criado na Apple) */
+};
+const capOn=()=>{try{const C=window.Capacitor;return !!(C&&(C.isNativePlatform?C.isNativePlatform():C.isNative))}catch(e){return false}};
+const capPlat=()=>{try{return window.Capacitor.getPlatform()}catch(e){return 'web'}};
+const capPlug=n=>{try{return window.Capacitor.Plugins[n]||null}catch(e){return null}};
+async function provOn(p){try{const j=await fetch(sb.supabaseUrl+'/auth/v1/settings',{headers:{apikey:sb.supabaseKey}}).then(r=>r.json());return !!(j&&j.external&&j.external[p])}catch(e){return true}}
+async function oauthGo(p){
+  if(!capOn()){const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;return}
+  const {data,error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:AUTH_CFG.appScheme,skipBrowserRedirect:true}});if(error)throw error;
+  const B=capPlug('Browser');if(B&&B.open)await B.open({url:data.url,presentationStyle:'popover'});else location.href=data.url}
+async function oauthVolta(url){
+  if(!url||String(url).indexOf(AUTH_CFG.appScheme)!==0)return false;
+  const B=capPlug('Browser');try{B&&B.close&&B.close()}catch(e){}
+  const u=new URL(String(url).replace(AUTH_CFG.appScheme,'https://x/auth')),q=new URLSearchParams((u.hash||'').replace(/^#/,'')),qs=u.searchParams;
+  const er=q.get('error_description')||qs.get('error_description');
+  try{
+    if(er)throw new Error(er);
+    const at=q.get('access_token'),rt=q.get('refresh_token'),code=qs.get('code');
+    if(at&&rt){const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)throw error}
+    else if(code){const {error}=await sb.auth.exchangeCodeForSession(code);if(error)throw error}
+    else throw new Error('sem sessao');
+  }catch(e){AUTH.err=_t('auth.nao_consegui_abrir_o_login_do');render()}
+  return true}
+async function sha256hex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function loginApple(){AUTH.err=null;try{
+  if(!(await provOn('apple'))){AUTH.err=_t('auth.o_login_com_a_apple_ainda_nao');render();return}
+  const SIWA=capPlug('SignInWithApple');
+  if(capOn()&&capPlat()==='ios'&&SIWA&&SIWA.authorize){
+    const raw=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    let r;try{r=await SIWA.authorize({clientId:AUTH_CFG.appleClientId,redirectURI:'https://'+new URL(sb.supabaseUrl).host+'/auth/v1/callback',scopes:'email name',state:raw.slice(0,12),nonce:await sha256hex(raw)})}
+    catch(e){if(/1001|cancel/i.test(String(e&&(e.code||e.message||e))))return;throw e}  /* pessoa cancelou: não mostra erro */
+    const rs=r&&r.response,tk=rs&&rs.identityToken;if(!tk)throw new Error('sem token');
+    const {error}=await sb.auth.signInWithIdToken({provider:'apple',token:tk,nonce:raw});if(error)throw error;
+    /* a Apple só manda o nome no primeiro login: aproveita se o app ainda não tem */
+    const nm=rs.givenName&&String(rs.givenName).trim();if(nm&&!S.nome){S.nome=nm.slice(0,40);save()}
+    return}
+  await oauthGo('apple')
+}catch(e){AUTH.err=_t('auth.nao_consegui_abrir_o_login_da');render()}}
+async function loginGoogle(){AUTH.err=null;try{await oauthGo('google')}catch(e){AUTH.err=_t('auth.nao_consegui_abrir_o_login_do');render()}}
+(function(){try{const App=capPlug('App');if(capOn()&&App&&App.addListener){
+  App.addListener('appUrlOpen',ev=>{oauthVolta(ev&&ev.url)});
+  if(App.getLaunchUrl)App.getLaunchUrl().then(r=>{if(r&&r.url)oauthVolta(r.url)}).catch(()=>{})}}catch(e){}})();
 function zeraLocal(){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,DEF());try{localStorage.removeItem(KEY);localStorage.removeItem('mm_uid')}catch(e){}}
 async function sairConta(){if(AUTH.user&&S.plus&&!S.cloud&&!confirm(_t('auth.seus_dados_nao_estao_guardados')))return;if(AUTH.user&&S.plus&&S.cloud&&CL.ok){try{await cloudNow()}catch(e){}}try{await sb.auth.signOut()}catch(e){}_setting=null;AUTH.user=null;AUTH.perfil=null;AUTH.want=false;CL.ok=false;zeraLocal();AUTH.ready=true;render();window.scrollTo(0,0)}
 function aplicaPerfil(){const p=AUTH.perfil;S.plus=!!p&&p.plano==='plus'&&(!p.plus_ate||new Date(p.plus_ate)>new Date());setTimeout(()=>usoAtualiza(),0)}
