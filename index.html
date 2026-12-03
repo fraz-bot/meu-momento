@@ -561,7 +561,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER="1796249503";</script>
+<script>window.MM_VER="1796305468";</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -2849,13 +2849,13 @@ const rcKey=()=>{const k=RC_CFG[capPlat()];return k&&!/COLOCAR/.test(k)?k:null};
 async function rcInit(){const P=rcP(),k=rcKey();if(!P||!k)return false;if(RC.ok)return true;
   try{await P.configure({apiKey:k,appUserID:AUTH.user?AUTH.user.id:null});RC.ok=true;RC.uid=AUTH.user?AUTH.user.id:null;await rcInfo();return true}catch(e){return false}}
 async function rcLogin(){const P=rcP();if(!P||!AUTH.user)return;if(!await rcInit())return;
-  try{if(RC.uid!==AUTH.user.id){await P.logIn({appUserID:AUTH.user.id});RC.uid=AUTH.user.id}await rcInfo()}catch(e){}
+  try{if(RC.uid!==AUTH.user.id){await P.logIn({appUserID:AUTH.user.id});RC.uid=AUTH.user.id}await rcInfo(true)}catch(e){}
   if(RC.ativo&&!(AUTH.perfil&&AUTH.perfil.plano==='plus'))rcSync()}
 /* grava no perfil a assinatura comprada antes do login (função rc-sync confere direto na RevenueCat) */
-async function rcSync(){try{await sb.functions.invoke('rc-sync',{body:{}});_lastPf=0;await carregaPerfil();render()}catch(e){}}
+async function rcSync(){try{const {data}=await sb.functions.invoke('rc-sync',{body:{}});if(data&&data.ativo===false)await rcInfo(true);_lastPf=0;await carregaPerfil();render()}catch(e){}}
 async function rcLogout(){const P=rcP();RC.ativo=false;if(!P||!RC.ok||!RC.uid)return;try{await P.logOut();RC.uid=null}catch(e){}}
 function rcTem(ci){const a=ci&&ci.entitlements&&ci.entitlements.active;return !!(a&&a[RC_CFG.ent])}
-async function rcInfo(){const P=rcP();if(!P||!RC.ok)return;try{const r=await P.getCustomerInfo();const on=rcTem(r&&(r.customerInfo||r));if(on!==RC.ativo){RC.ativo=on;aplicaPerfil();render()}}catch(e){}}
+async function rcInfo(fresco){const P=rcP();if(!P||!RC.ok)return;try{if(fresco&&P.invalidateCustomerInfoCache){try{await P.invalidateCustomerInfoCache()}catch(e){}}const r=await P.getCustomerInfo();const on=rcTem(r&&(r.customerInfo||r));if(on!==RC.ativo){RC.ativo=on;aplicaPerfil();render()}}catch(e){}}
 async function rcComprar(){const P=rcP();
   if(!P||!rcKey()){toast(_t('toast.pagamento_em_breve_para_testar'));return}
   if(RC.busy)return;RC.busy=true;render();
