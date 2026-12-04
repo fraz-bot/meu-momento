@@ -561,7 +561,7 @@ nav div{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:10.5p
 .av-s{margin-top:10px;padding:10px 12px;border-radius:14px;background:#F8F0E6}.av-s span{display:block;font-size:12.5px;color:#8A6A48;font-weight:700}.av-s b{display:block;font-size:14.5px;color:#4A2A1E;margin-top:2px}
 .av-b{display:flex;align-items:center;gap:10px;margin-top:12px}.av-b .hj-bt{padding:9px 14px;font-size:14px}.av-x{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;padding:8px}
 </style>
-<script>window.MM_VER='1796374751';</script>
+<script>window.MM_VER='1796390709';</script>
 <script>/* aviso de erro (28/11): erros ao carregar viram um pedido vazio ao Supabase, que aparece nos registros (mensagem e linha, sem dados pessoais) */
 window.DIAG_SID=Math.random().toString(36).slice(2,9);window.DIAG_T0=Date.now();
 window.diag=function(p,i){try{var u='https://tobdkptlewiwemafphyf.supabase.co/rest/v1/diag_pellie?s='+DIAG_SID+'&t='+(Date.now()-DIAG_T0)+'&v='+(window.MM_VER||'')+'&p='+encodeURIComponent(String(p).slice(0,60))+(i!=null?'&i='+encodeURIComponent(String(i).slice(0,200)):'');fetch(u,{mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){})}catch(e){}};
@@ -2883,7 +2883,7 @@ async function rcComprar(){const P=rcP();
   }catch(e){const c=e&&(e.code||e.message||'');
     /* 02/12: a conta Google já tem a assinatura (ex.: excluiu a conta do Pellie e criou outra): restaura e libera */
     if(String(c)==='6'||/already|ALREADY_OWNED|ITEM_ALREADY/i.test(String(c)+' '+String(e&&e.message||''))){RC.busy=false;if(await rcRestaurar()){S.pwOver=false;S.pwSheet=false;S.tab='hoje';S.maisSub=null;if(!AUTH.user){S.ob.done=true;AUTH.want=true}render();window.scrollTo(0,0);toast(_t('auth.pellie_pro_ativado'),true);return}}
-    if(!(e&&e.userCancelled)&&!/cancel/i.test(String(c))){const ex=(e&&e.data)||(e&&e.userInfo)||{};const det=[etapa,c,e&&e.readableErrorCode,ex.readableErrorCode,e&&(e.underlyingErrorMessage||e.message),ex.underlyingErrorMessage,prod].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');try{console.log('[Pellie] compra falhou',JSON.stringify(e))}catch(_){}toast(_t('toast.nao_consegui_concluir_a_compra')+(det?' ('+String(det).slice(0,220)+')':''))}}
+    if(!(e&&e.userCancelled)&&!/cancel/i.test(String(c))){const ex=(e&&e.data)||(e&&e.userInfo)||{};const det=[etapa,c,e&&e.readableErrorCode,ex.readableErrorCode,e&&(e.underlyingErrorMessage||e.message),ex.underlyingErrorMessage,prod].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · ');try{console.log('[Pellie] compra falhou',det,JSON.stringify(e))}catch(_){}const cod=String((e&&e.code)||ex.code||'').replace(/[^0-9A-Za-z_]/g,'').slice(0,12);toast(_t('toast.nao_consegui_concluir_a_compra')+(cod&&/^[0-9]+$/.test(cod)?' (código '+cod+')':''))}}
   RC.busy=false;render()}
 async function rcRestaurar(){const P=rcP();if(!P||!rcKey())return false;try{if(AUTH.user)await rcLogin();else await rcInit();const r=await P.restorePurchases();RC.ativo=rcTem(r&&(r.customerInfo||r));aplicaPerfil();if(RC.ativo&&AUTH.user)await rcSync();render();return RC.ativo}catch(e){return false}}
 
